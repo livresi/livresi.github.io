@@ -183,7 +183,7 @@ dialog .shut:hover{background:#d6d6d6}
     <p>Trailers, promos, music videos, social content and more.</p>
     <div class="go"><a class="btn main" href="#work">See my work</a><a class="btn" href="#contact">Contact me</a></div>
   </div>
-  <figure><div class="clip"><video id="clip" src="media/hero.mp4" poster="media/hero.webp" muted loop playsinline aria-label="Silent clips from all my work"></video></div><div class="now"><div class="which" role="img"></div><button class="hold" type="button">Pause</button></div><figcaption>Short clips from all my work.</figcaption></figure>
+  <figure><div class="clip"><video id="clip" poster="media/hero.webp" muted loop playsinline aria-label="Silent clips from all my work"></video></div><div class="now"><div class="which" role="img"></div><button class="hold" type="button">Pause</button></div><figcaption>Short clips from all my work.</figcaption></figure>
 </div></section>
 
 <section id="work"><div class="in">
@@ -231,7 +231,7 @@ dialog .shut:hover{background:#d6d6d6}
      href = where it goes. Leave it out for a name people can only copy.
 
    works: strongest first. To add a video, copy a block.
-     file    = the video in media/ (1080p mp4, under 32 MB)
+     file    = the video in media/ (a scrambled copy of a 1080p mp4, under 32 MB)
      cover   = the picture shown before it plays
      preview = a short silent clip for the card (about 5 seconds, small file)
 
@@ -250,13 +250,13 @@ const contacts = [
 const works = [
   {
     title: 'Update 4.5 teaser', client: 'Universal Tower Defense X',
-    file: 'teaser.mp4', cover: 'teaser-cover.webp?v=3', preview: 'teaser-preview.mp4',
+    file: 'teaser.bin', cover: 'teaser-cover.webp?v=3', preview: 'teaser-preview.bin',
     length: '2:00', views: '128K+ views', date: 'Dec 2026',
     youtube: 'https://www.youtube.com/watch?v=ZfDeB81hyZ8'
   },
   {
     title: 'Beginner Campaign promo', client: 'Universal Tower Defense X',
-    file: 'promo.mp4', cover: 'promo-cover.webp?v=3', preview: 'promo-preview.mp4',
+    file: 'promo.bin', cover: 'promo-cover.webp?v=3', preview: 'promo-preview.bin',
     length: '0:22', views: '38K+ views', date: 'Dec 2026',
     youtube: 'https://www.youtube.com/watch?v=bquFCWzx0xk'
   }
@@ -265,7 +265,7 @@ const works = [
 const personal = [
   {
     title: 'Impatient',
-    file: 'impatient.mp4', cover: 'impatient-cover.webp', preview: 'impatient-preview.mp4',
+    file: 'impatient.bin', cover: 'impatient-cover.webp', preview: 'impatient-preview.bin',
     length: '0:13', date: 'Oct 2026',
     tiktok: 'https://www.tiktok.com/@livresi_/video/7694819439006485773'
   }
@@ -291,26 +291,116 @@ const reel = [
   const all = [...works, ...personal];
   for (const w of all) w.id = w.title.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
 
+  /* The videos are stored scrambled. They are put back together a few seconds at a time while they play. */
+  const Source = window.MediaSource || window.ManagedMediaSource;
+  const secret = crypto.subtle?.importKey('raw', Uint8Array.from(atob('XPxyQSr5z0K+DGCxjYN++g=='), c => c.charCodeAt()), 'AES-CTR', false, ['decrypt']);
+  const load = (v, name, ready, plain = !Source) => {
+    v.stop?.();
+    const quit = new AbortController(), { signal } = quit, HEAD = 16368, on = (el, types, f) => types.forEach(t => el.addEventListener(t, f, { signal }));
+    let iv, info, link, busy = false, opened = false;
+    const read = async (from, to) => {
+      const r = await fetch('media/' + name, { headers: { Range: `bytes=${from}-${to - 1}` }, signal });
+      if (!r.ok) throw Error(r.status);
+      const b = await r.arrayBuffer();
+      return r.status === 206 ? b : b.slice(from, to);
+    };
+    const open = async (b, at) => {
+      const counter = iv.slice();
+      new DataView(counter.buffer).setBigUint64(8, BigInt(at / 16));
+      return crypto.subtle.decrypt({ name: 'AES-CTR', counter, length: 64 }, await secret, b);
+    };
+    const begin = async () => {
+      const b = await read(0, 16 + HEAD);
+      iv = new Uint8Array(b.slice(0, 16));
+      const head = await open(b.slice(16), 0), n = new DataView(head).getUint32(0, true);
+      info = JSON.parse(new TextDecoder().decode(new Uint8Array(head, 4, n)));
+      return head.slice(4 + n, 4 + n + info.init);
+    };
+    const part = async ([, at, size]) => open(await read(16 + at, 16 + at + size), at);
+    const use = src => { link = URL.createObjectURL(src); v.src = link; };
+    v.stop = () => {
+      v.stop = null; quit.abort(); v.pause();
+      if (link) { v.removeAttribute('src'); v.load(); URL.revokeObjectURL(link); }
+    };
+
+    if (plain) { // older iPhones: fetch all of it first
+      (async () => {
+        const all = [await begin()];
+        for (const p of info.list) all.push(await part(p));
+        if (signal.aborted) return;
+        use(new Blob(all, { type: 'video/mp4' })); ready();
+      })().catch(() => {});
+      return;
+    }
+
+    const media = new Source(), first = begin();
+    if (!window.MediaSource) v.disableRemotePlayback = true; // iPhones need this
+    on(media, ['sourceopen'], async () => {
+      if (opened) return;
+      opened = true;
+      try {
+        const init = await first, buffer = media.addSourceBuffer(`video/mp4; codecs="${info.codec}"`), list = info.list;
+        const settled = f => new Promise((ok, no) => {
+          buffer.addEventListener('updateend', ok, { once: true, signal }); buffer.addEventListener('error', no, { once: true, signal }); f();
+        });
+        media.duration = info.duration;
+        await settled(() => buffer.appendBuffer(init));
+        const end = i => list[i + 1]?.[0] ?? info.duration;
+        const has = i => { for (let k = 0, b = v.buffered; k < b.length; k++) if (b.start(k) <= list[i][0] + .15 && b.end(k) >= end(i) - .15) return true; };
+        let tries = {};
+        const more = async () => {
+          if (busy) return;
+          busy = true;
+          try {
+            for (;;) {
+              const t = v.currentTime, i = list.findIndex((p, i) => end(i) > t && p[0] < t + 30 && !has(i) && (tries[i] || 0) < 3);
+              if (i < 0) break;
+              const data = await part(list[i]);
+              if (signal.aborted) return;
+              tries[i] = (tries[i] || 0) + 1;
+              try { await settled(() => buffer.appendBuffer(data)); } catch (e) {
+                if (e.name !== 'QuotaExceededError') throw e;
+                if (v.currentTime > 20) await settled(() => buffer.remove(0, v.currentTime - 10)); // full: let go of what was already watched
+                break;
+              }
+            }
+            if (has(list.length - 1) && media.readyState === 'open') media.endOfStream();
+            const b = v.buffered; // never wait on a tiny gap at the start
+            if (b.length && v.currentTime < b.start(0) && b.start(0) < .3) v.currentTime = b.start(0);
+          } catch (e) { if (!signal.aborted) console.warn('Video paused loading', e); } finally { busy = false; }
+        };
+        on(v, ['seeking'], () => { tries = {}; more(); });
+        on(v, ['timeupdate', 'waiting', 'play'], more);
+        more();
+      } catch (e) { if (!signal.aborted) load(v, name, ready, true); }
+    });
+    on(v, ['error'], () => { if (v.error) load(v, name, ready, true); });
+    setTimeout(() => { if (!signal.aborted && !opened) load(v, name, ready, true); }, 5000);
+    use(media);
+  };
+  const play = v => { v.wake?.(); v.play().catch(() => {}); };
+  const sleepy = (v, name) => v.wake = () => { v.wake = null; load(v, name, () => wants(v) && play(v)); }; // nothing is fetched until it first plays
+
   /* Silent clips: play while on screen, stop while the player is open. The cards wait
      until the top reel is out of view. Pausing the reel keeps all of them paused. */
   const clip = $('#clip'), hold = $('.hold');
   const silent = new Map([[clip, true]]);
   let held = calm || forced;
   const wants = v => silent.get(v) && (v === clip || !silent.get(clip)) && !held && !box.open;
-  const settleAll = () => silent.forEach((on, v) => wants(v) ? v.play().catch(() => {}) : v.pause());
+  const settleAll = () => silent.forEach((on, v) => wants(v) ? play(v) : v.pause());
   const seen = new IntersectionObserver(list => {
     list.forEach(e => { silent.set(e.target, e.isIntersecting); if (!e.isIntersecting) e.target.pause(); });
     if (!held) settleAll();
   }, { threshold: .4 });
 
   const tell = () => hold.textContent = clip.paused ? 'Play' : 'Pause';
-  clip.muted = true; tell();
+  clip.muted = true; sleepy(clip, 'hero.bin'); tell();
   clip.addEventListener('play', tell); clip.addEventListener('pause', tell);
   hold.addEventListener('click', () => {
     const go = clip.paused;
     held = calm || forced || !go;
     settleAll();
-    go ? clip.play().catch(() => {}) : clip.pause();
+    go ? play(clip) : clip.pause();
   });
   seen.observe(clip);
 
@@ -334,15 +424,15 @@ const reel = [
     const out = $('a', box);
     out.hidden = !(w.youtube || w.tiktok); out.href = w.youtube || w.tiktok || ''; out.textContent = w.youtube ? 'YouTube' : 'TikTok';
     big.poster = 'media/' + w.cover;
-    big.src = 'media/' + w.file;
+    load(big, w.file, () => play(big));
     if (!box.open) box.showModal();
     settleAll();
-    big.play().catch(() => {});
+    play(big);
   };
   const close = () => {
     if (box.open) { box.close(); closed = performance.now(); }
-    if (!big.hasAttribute('src')) return;
-    big.pause(); big.removeAttribute('src'); big.load();
+    if (!big.stop) return;
+    big.stop();
     settleAll();
   };
   const shut = () => {
@@ -402,7 +492,7 @@ const reel = [
   const card = w => {
     const el = document.createElement('article');
     el.className = 'card';
-    el.innerHTML = `<button class="shot" type="button" aria-label="Play ${w.title}"><video${w.preview ? ` src="media/${w.preview}"` : ''} preload="none" muted loop playsinline tabindex="-1" aria-hidden="true"></video><img src="media/${w.cover}" alt=""><i></i></button>
+    el.innerHTML = `<button class="shot" type="button" aria-label="Play ${w.title}"><video muted loop playsinline tabindex="-1" aria-hidden="true"></video><img src="media/${w.cover}" alt=""><i></i></button>
       <h3><button type="button" aria-label="Play ${w.title}">${w.title}</button></h3>${w.client ? `<p class="from">${w.client}</p>` : ''}
       <p class="facts">${[w.length, w.views, w.date].filter(Boolean).map(t => `<span>${t}</span>`).join('')}</p>`;
     const v = $('video', el), shot = $('.shot', el);
@@ -411,7 +501,8 @@ const reel = [
     v.addEventListener('pause', () => shot.classList.remove('on'));
     for (const b of [shot, $('h3 button', el)]) b.addEventListener('click', e => stray(e) || pick(w)); // the picture, or the words of the title themselves
     if (w.preview && !touch) {
-      shot.addEventListener('pointerenter', e => { if (e.pointerType === 'mouse') v.play().catch(() => {}); });
+      sleepy(v, w.preview);
+      shot.addEventListener('pointerenter', e => { if (e.pointerType === 'mouse') play(v); });
       shot.addEventListener('pointerleave', () => { if (!wants(v)) v.pause(); });
       silent.set(v, false); seen.observe(v);
     }
