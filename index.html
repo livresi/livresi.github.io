@@ -199,7 +199,7 @@ dialog .shut:hover{background:#d6d6d6}
 <section class="about" id="about"><div class="in">
   <h2>About me</h2>
   <div>
-    <dl><div><dt>Views on the videos here</dt><dd>175K+</dd></div><div><dt>I work in</dt><dd>After Effects, Blender and FL Studio</dd></div><div><dt>I also have experience in</dt><dd>Sound design</dd></div></dl>
+    <dl><div><dt>Views on the videos here</dt><dd id="total">176K+</dd></div><div><dt>I work in</dt><dd>After Effects, Blender and FL Studio</dd></div><div><dt>I also have experience in</dt><dd>Sound design</dd></div></dl>
   </div>
 </div></section>
 
@@ -240,6 +240,9 @@ dialog .shut:hover{background:#d6d6d6}
      stays hidden while this is empty. client, views and youtube can be left out.
      Use tiktok instead of youtube for a TikTok link.
 
+   views: updates by itself from the YouTube link. The number written here is only
+     shown until the new one arrives, or if it can't be fetched.
+
    reel: which video the clips at the top come from, so the right name shows.
      [second it starts, title exactly as written in works or personal] */
 const contacts = [
@@ -252,13 +255,13 @@ const works = [
   {
     title: 'Update 4.5 teaser', client: 'Universal Tower Defense X',
     file: 'teaser.bin', cover: 'teaser-cover.webp?v=3', preview: 'teaser-preview.bin',
-    length: '2:00', views: '129K+ views', date: 'Dec 2026',
+    length: '2:00', views: 129552, date: 'Dec 2026',
     youtube: 'https://www.youtube.com/watch?v=ZfDeB81hyZ8'
   },
   {
     title: 'Beginner Campaign promo', client: 'Universal Tower Defense X',
     file: 'promo.bin', cover: 'promo-cover.webp?v=3', preview: 'promo-preview.bin',
-    length: '0:22', views: '46K+ views', date: 'Dec 2026',
+    length: '0:22', views: 46886, date: 'Dec 2026',
     youtube: 'https://www.youtube.com/watch?v=bquFCWzx0xk'
   }
 ];
@@ -496,13 +499,29 @@ const reel = [
   box.addEventListener('cancel', e => { e.preventDefault(); shut(); }); // Esc key
   box.addEventListener('close', () => { if (!box.open) close(); }); // closed by the browser itself
 
+  /* View counts: rounded down, and refreshed from YouTube each time the page opens. They never go below the saved number. */
+  const short = n => n >= 1e6 ? Math.floor(n / 1e5) / 10 + 'M+' : n >= 1e3 ? Math.floor(n / 1e3) + 'K+' : n;
+  const views = w => short(w.views) + ' views';
+  const count = () => $('#total').textContent = short(all.reduce((n, w) => n + (w.views || 0), 0));
+  const refresh = async (w, el) => {
+    try {
+      const id = new URL(w.youtube).searchParams.get('v');
+      const { viewCount } = await (await fetch('https://returnyoutubedislikeapi.com/votes?videoId=' + id, { referrerPolicy: 'no-referrer' })).json();
+      if (!(viewCount > w.views)) return;
+      const spot = [...el.querySelectorAll('.facts span')].find(s => s.textContent === views(w));
+      w.views = viewCount; spot.textContent = views(w); count();
+    } catch {} // the saved number stays
+  };
+  count();
+
   const card = w => {
     const el = document.createElement('article');
     el.className = 'card';
     el.innerHTML = `<button class="shot" type="button" aria-label="Play ${w.title}"><video muted loop playsinline tabindex="-1" aria-hidden="true"></video><img src="media/${w.cover}" alt=""><i></i></button>
       <h3><button type="button" aria-label="Play ${w.title}">${w.title}</button></h3>${w.client ? `<p class="from">${w.client}</p>` : ''}
-      <p class="facts">${[w.length, w.views, w.date].filter(Boolean).map(t => `<span>${t}</span>`).join('')}</p>`;
+      <p class="facts">${[w.length, w.views && views(w), w.date].filter(Boolean).map(t => `<span>${t}</span>`).join('')}</p>`;
     const v = $('video', el), shot = $('.shot', el);
+    if (w.youtube && w.views) refresh(w, el);
     v.muted = true;
     v.addEventListener('playing', () => shot.classList.add('on')); // the cover fades out, and back in when it stops
     v.addEventListener('pause', () => shot.classList.remove('on'));
