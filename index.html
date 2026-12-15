@@ -104,8 +104,7 @@ dd{font-weight:500}
 .list p{color:var(--soft)}
 
 .contact{margin-top:clamp(20px,3vw,40px);background:var(--black);color:var(--white)}
-.contact p{max-width:46ch}
-.ways{margin-top:28px;border-top:1px solid #333}
+.ways{border-top:1px solid #333}
 .ways div{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.6fr) 64px;gap:0 24px;align-items:center;min-height:52px;border-bottom:1px solid #333}
 .ways dt{color:#b5b5b5}
 .ways dd{overflow-wrap:anywhere}
@@ -226,7 +225,7 @@ dialog .shut:hover{background:#d6d6d6}
 
 <section class="contact" id="contact"><div class="in">
   <h2>Contact</h2>
-  <div><p>Have a project in mind? Tell me what it's for, send any footage or references you have, and say when you need it.</p><dl class="ways" id="ways"></dl></div>
+  <dl class="ways" id="ways"></dl>
 </div></section>
 </main>
 
@@ -447,7 +446,7 @@ const reel = [
     el.classList.add('shown'); el.classList.remove('wait');
     setTimeout(() => el.classList.remove('shown'), 1400);
   }), { rootMargin: '0px 0px -40px' });
-  for (const el of document.querySelectorAll('section:not(.hero) :is(h2,.card,.lead,.about dl div,.list div,.ways div),.contact p')) {
+  for (const el of document.querySelectorAll('section:not(.hero) :is(h2,.card,.lead,.about dl div,.list div,.ways div)')) {
     if (el.getBoundingClientRect().top < innerHeight) continue;
     el.classList.add('wait'); reveal.observe(el);
   }
