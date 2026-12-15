@@ -134,6 +134,7 @@ dialog a:hover,dialog button:hover{text-decoration-thickness:2px}
 dialog .shut{padding:0 18px;background:var(--white);color:var(--black);font-weight:500;text-decoration:none}
 dialog .shut:hover{background:#d6d6d6}
 [hidden]{display:none!important}
+@media(hover:none){.card h3 button::after{inset:0 0 auto;aspect-ratio:16/9}} /* phones: only the picture and the title open a video */
 
 @media(min-width:1600px){
   body{font-size:16px}
@@ -287,6 +288,9 @@ const reel = [
   const $ = (s, r = document) => r.querySelector(s);
   // Visitors who turned animations off, or are saving data, get no autoplay. They can still hover or press play.
   const calm = matchMedia('(prefers-reduced-motion:reduce)').matches || !!navigator.connection?.saveData;
+  // Some apps' built-in browsers on iPhone force every video into full screen, so nothing plays by itself there.
+  const forced = CSS.supports('-webkit-touch-callout', 'none') && !matchMedia('(-webkit-video-playable-inline)').matches;
+  const touch = matchMedia('(hover:none)').matches; // phones: the cards stay still pictures until tapped
   const box = $('#player'), big = $('video', box);
   const all = [...works, ...personal];
   for (const w of all) w.id = w.title.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
@@ -295,7 +299,7 @@ const reel = [
      until the top reel is out of view. Pausing the reel keeps all of them paused. */
   const clip = $('#clip'), hold = $('.hold');
   const silent = new Map([[clip, true]]);
-  let held = calm;
+  let held = calm || forced;
   const wants = v => silent.get(v) && (v === clip || !silent.get(clip)) && !held && !box.open;
   const settleAll = () => silent.forEach((on, v) => wants(v) ? v.play().catch(() => {}) : v.pause());
   const seen = new IntersectionObserver(list => {
@@ -308,11 +312,22 @@ const reel = [
   clip.addEventListener('play', tell); clip.addEventListener('pause', tell);
   hold.addEventListener('click', () => {
     const go = clip.paused;
-    held = calm || !go;
+    held = calm || forced || !go;
     settleAll();
     go ? clip.play().catch(() => {}) : clip.pause();
   });
   seen.observe(clip);
+
+  /* On a touch screen, a finger that was scrolling must never open a video: not if the page was moving
+     when it landed, not if it slid, and not right after the player closed. */
+  let press = {}, rolled = -1e4, closed = -1e4;
+  addEventListener('scroll', () => rolled = performance.now(), { passive: true });
+  addEventListener('pointerdown', e => press = {
+    touch: e.pointerType !== 'mouse', x: e.clientX, y: e.clientY, top: scrollY,
+    moving: performance.now() - rolled < 150 || performance.now() - closed < 500
+  }, { capture: true, passive: true });
+  const stray = e => e.detail > 0 && press.touch &&
+    (press.moving || Math.abs(scrollY - press.top) > 4 || Math.hypot(e.clientX - press.x, e.clientY - press.y) > 10);
 
   /* Player. Each video has its own link, such as #update-4-5-teaser, and the Back button closes it. */
   let now, pushed = false;
@@ -329,7 +344,7 @@ const reel = [
     big.play().catch(() => {});
   };
   const close = () => {
-    if (box.open) box.close();
+    if (box.open) { box.close(); closed = performance.now(); }
     if (!big.hasAttribute('src')) return;
     big.pause(); big.removeAttribute('src'); big.load();
     settleAll();
@@ -377,7 +392,7 @@ const reel = [
     const frame = (_, f) => { label(f.mediaTime); clip.requestVideoFrameCallback(frame); };
     clip.requestVideoFrameCallback(frame);
   } else clip.addEventListener('timeupdate', () => label(clip.currentTime));
-  which.addEventListener('click', () => pick(shown));
+  which.addEventListener('click', e => stray(e) || pick(shown));
 
   $('.shut', box).addEventListener('click', shut);
   $('.next', box).hidden = all.length < 2;
@@ -399,8 +414,8 @@ const reel = [
     v.muted = true;
     v.addEventListener('playing', () => shot.classList.add('on')); // the cover fades out, and back in when it stops
     v.addEventListener('pause', () => shot.classList.remove('on'));
-    $('button', el).addEventListener('click', () => pick(w));
-    if (w.preview) {
+    $('button', el).addEventListener('click', e => stray(e) || pick(w));
+    if (w.preview && !touch) {
       el.addEventListener('pointerenter', e => { if (e.pointerType === 'mouse') v.play().catch(() => {}); });
       el.addEventListener('pointerleave', () => { if (!wants(v)) v.pause(); });
       silent.set(v, false); seen.observe(v);
