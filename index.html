@@ -85,6 +85,8 @@ figcaption{margin-top:-8px;color:var(--soft);font-size:14px;text-wrap:balance}
 .shot i::after{content:"";position:absolute;left:19px;top:16px;border-left:13px solid var(--black);border-block:8px solid #0000}
 .shot:hover i{transform:scale(.95)}
 .card h3{margin-top:14px}
+.card h3 button{padding:0;border:0;background:none;font-weight:600;text-align:left;text-underline-offset:4px} /* only as big as its words */
+.card h3 button:hover{text-decoration:underline 1px}
 .from,.facts{color:var(--soft);font-size:14px}
 .facts{display:flex;flex-wrap:wrap;gap:2px 16px;font-variant-numeric:tabular-nums}
 
@@ -400,13 +402,13 @@ const reel = [
     const el = document.createElement('article');
     el.className = 'card';
     el.innerHTML = `<button class="shot" type="button" aria-label="Play ${w.title}"><video${w.preview ? ` src="media/${w.preview}"` : ''} preload="none" muted loop playsinline tabindex="-1" aria-hidden="true"></video><img src="media/${w.cover}" alt=""><i></i></button>
-      <h3>${w.title}</h3>${w.client ? `<p class="from">${w.client}</p>` : ''}
+      <h3><button type="button" aria-label="Play ${w.title}">${w.title}</button></h3>${w.client ? `<p class="from">${w.client}</p>` : ''}
       <p class="facts">${[w.length, w.views, w.date].filter(Boolean).map(t => `<span>${t}</span>`).join('')}</p>`;
     const v = $('video', el), shot = $('.shot', el);
     v.muted = true;
     v.addEventListener('playing', () => shot.classList.add('on')); // the cover fades out, and back in when it stops
     v.addEventListener('pause', () => shot.classList.remove('on'));
-    shot.addEventListener('click', e => stray(e) || pick(w)); // only the picture opens the video, never the title
+    for (const b of [shot, $('h3 button', el)]) b.addEventListener('click', e => stray(e) || pick(w)); // the picture, or the words of the title themselves
     if (w.preview && !touch) {
       shot.addEventListener('pointerenter', e => { if (e.pointerType === 'mouse') v.play().catch(() => {}); });
       shot.addEventListener('pointerleave', () => { if (!wants(v)) v.pause(); });
