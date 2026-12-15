@@ -199,7 +199,7 @@ dialog .shut:hover{background:#d6d6d6}
 <section class="about" id="about"><div class="in">
   <h2>About me</h2>
   <div>
-    <dl><div><dt>Views on the videos here</dt><dd>166K+</dd></div><div><dt>I work in</dt><dd>After Effects and Blender</dd></div></dl>
+    <dl><div><dt>Views on the videos here</dt><dd>175K+</dd></div><div><dt>I work in</dt><dd>After Effects and Blender</dd></div></dl>
   </div>
 </div></section>
 
@@ -251,13 +251,13 @@ const works = [
   {
     title: 'Update 4.5 teaser', client: 'Universal Tower Defense X',
     file: 'teaser.bin', cover: 'teaser-cover.webp?v=3', preview: 'teaser-preview.bin',
-    length: '2:00', views: '128K+ views', date: 'Dec 2026',
+    length: '2:00', views: '129K+ views', date: 'Dec 2026',
     youtube: 'https://www.youtube.com/watch?v=ZfDeB81hyZ8'
   },
   {
     title: 'Beginner Campaign promo', client: 'Universal Tower Defense X',
     file: 'promo.bin', cover: 'promo-cover.webp?v=3', preview: 'promo-preview.bin',
-    length: '0:22', views: '38K+ views', date: 'Dec 2026',
+    length: '0:22', views: '46K+ views', date: 'Dec 2026',
     youtube: 'https://www.youtube.com/watch?v=bquFCWzx0xk'
   }
 ];
@@ -298,11 +298,17 @@ const reel = [
     v.stop?.();
     const quit = new AbortController(), { signal } = quit, HEAD = 16368, on = (el, types, f) => types.forEach(t => el.addEventListener(t, f, { signal }));
     let iv, info, link, busy = false, opened = false;
-    const read = async (from, to) => {
-      const r = await fetch('media/' + name, { headers: { Range: `bytes=${from}-${to - 1}` }, signal });
-      if (!r.ok) throw Error(r.status);
-      const b = await r.arrayBuffer();
-      return r.status === 206 ? b : b.slice(from, to);
+    const read = async (from, to, tries = 0) => {
+      try {
+        const r = await fetch('media/' + name, { headers: { Range: `bytes=${from}-${to - 1}` }, signal });
+        if (!r.ok) throw Error(r.status);
+        const b = await r.arrayBuffer();
+        return r.status === 206 ? b : b.slice(from, to);
+      } catch (e) { // a dropped connection: wait a moment and try again
+        if (signal.aborted || tries > 30) throw e;
+        await new Promise(ok => setTimeout(ok, 1500));
+        return read(from, to, tries + 1);
+      }
     };
     const open = async (b, at) => {
       const counter = iv.slice();
