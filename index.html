@@ -94,8 +94,7 @@ figcaption{margin-top:-8px;color:var(--soft);font-size:14px;text-wrap:balance}
 .from,.facts{color:var(--soft);font-size:14px}
 .facts{display:flex;flex-wrap:wrap;gap:2px 16px;font-variant-numeric:tabular-nums}
 
-.about .lead{max-width:52ch}
-.about dl{display:flex;flex-wrap:wrap;gap:16px 48px;margin-top:24px}
+.about dl{display:flex;flex-wrap:wrap;gap:16px 48px}
 dt{color:var(--soft);font-size:14px}
 dd{font-weight:500}
 .list{border-top:1px solid var(--rule)}
@@ -206,7 +205,6 @@ dialog .shut:hover{background:#d6d6d6}
 <section class="about" id="about"><div class="in">
   <h2>About me</h2>
   <div>
-    <p class="lead">I edit trailers and promos, mostly for games. Open for new projects.</p>
     <dl><div><dt>Views on the videos here</dt><dd>166K+</dd></div><div><dt>I work in</dt><dd>After Effects and Blender</dd></div></dl>
   </div>
 </div></section>
@@ -446,7 +444,7 @@ const reel = [
     el.classList.add('shown'); el.classList.remove('wait');
     setTimeout(() => el.classList.remove('shown'), 1400);
   }), { rootMargin: '0px 0px -40px' });
-  for (const el of document.querySelectorAll('section:not(.hero) :is(h2,.card,.lead,.about dl div,.list div,.ways div)')) {
+  for (const el of document.querySelectorAll('section:not(.hero) :is(h2,.card,.about dl div,.list div,.ways div)')) {
     if (el.getBoundingClientRect().top < innerHeight) continue;
     el.classList.add('wait'); reveal.observe(el);
   }
