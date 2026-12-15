@@ -29,7 +29,7 @@ h1,h2,h3,p,dl,dd{margin:0}
 h1,h2,h3{font-weight:600;line-height:1.3}
 h2,h3{font-size:inherit}
 p{text-wrap:pretty}
-img,video{display:block;width:100%}
+img,video{display:block;width:100%;-webkit-touch-callout:none;-webkit-user-drag:none}
 button{font:inherit;color:inherit;cursor:pointer}
 ::selection{background:var(--black);color:var(--white)}
 .contact ::selection,footer ::selection{background:var(--white);color:var(--black)}
@@ -223,7 +223,7 @@ dialog .shut:hover{background:#d6d6d6}
 
 <footer><div class="in"><span>© 2026 livresi</span><span>Video editing by livresi. All other rights belong to their respective owners.</span><a href="#top">Back to top</a></div></footer>
 
-<dialog id="player" aria-label="Video player"><video controls playsinline></video><div><h3></h3><span><button class="next" type="button">Next video</button><a target="_blank" rel="noopener">YouTube</a><button class="shut" type="button">Close</button></span></div></dialog>
+<dialog id="player" aria-label="Video player"><video controls controlslist="nodownload" playsinline></video><div><h3></h3><span><button class="next" type="button">Next video</button><a target="_blank" rel="noopener">YouTube</a><button class="shut" type="button">Close</button></span></div></dialog>
 
 <script>
 /* ---------- EDIT HERE ----------
@@ -282,6 +282,8 @@ const reel = [
   const $ = (s, r = document) => r.querySelector(s);
   // Visitors who turned animations off, or are saving data, get no autoplay. They can still hover or press play.
   const calm = matchMedia('(prefers-reduced-motion:reduce)').matches || !!navigator.connection?.saveData;
+  // No save menu and no dragging on the videos and pictures. This stops casual saving, not someone determined.
+  for (const type of ['contextmenu', 'dragstart']) addEventListener(type, e => { if (e.target.closest?.('video,img,.shot,.clip')) e.preventDefault(); });
   // Some apps' built-in browsers on iPhone force every video into full screen, so nothing plays by itself there.
   const forced = CSS.supports('-webkit-touch-callout', 'none') && !matchMedia('(-webkit-video-playable-inline)').matches;
   const touch = matchMedia('(hover:none)').matches; // phones: the cards stay still pictures until tapped
