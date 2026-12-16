@@ -22,8 +22,7 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600&display=swap">
 <style>
 /* Colours: change them here. */
-:root{color-scheme:dark;--bg:#0a0a0a;--panel:#ffffff1c;--ink:#f5f5f4;--soft:#b4b4b2;--line:#ffffff24;--accent:#fff;--on:#0a0a0a;--r:14px;
---grain:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 .05 0 0 0 -.017'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)'/%3E%3C/svg%3E")}
+:root{color-scheme:dark;--bg:#0a0a0a;--panel:#ffffff1c;--ink:#f5f5f4;--soft:#b4b4b2;--line:#ffffff24;--accent:#fff;--on:#0a0a0a;--r:14px;}
 *{box-sizing:border-box;min-width:0}
 html{scroll-behavior:smooth;scroll-padding-top:84px;-webkit-text-size-adjust:100%}
 body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 "Figtree","Helvetica Neue",Arial,sans-serif;overflow-x:clip}
@@ -43,7 +42,7 @@ section h2{margin-bottom:clamp(20px,2.2vw,30px)}
 .skip:focus{top:8px}
 
 .bar{position:sticky;top:0;z-index:2;border-bottom:1px solid #0000;transition:border-color .25s,background .25s}
-.bar.down{border-color:#ffffff14;background:#0a0a0ad9;-webkit-backdrop-filter:blur(18px) saturate(1.4);backdrop-filter:blur(18px) saturate(1.4)}
+.bar.down{border-color:#ffffff14;background:#0a0a0af8}
 .bar .in{display:flex;justify-content:space-between;align-items:center;height:68px}
 .bar a{display:inline-flex;align-items:center;min-height:44px;text-decoration:none;color:inherit}
 .bar nav{display:flex;gap:4px;margin-right:-16px;font-size:16px}
@@ -52,13 +51,13 @@ section h2{margin-bottom:clamp(20px,2.2vw,30px)}
 .bar nav a[aria-current]{background:var(--panel);color:var(--ink)}
 .name{font-size:19px;font-weight:600}
 
-/* Light. Every section is lit by its own video: the top follows the reel as it plays. */
+/* Light. Every section is lit by its own video. The glows are tiny pictures stretched large, with
+   their soft edges already in them: blur, filter and mask on areas this big make the page lag. */
 .hero,#personal,.contact{position:relative;isolation:isolate}
-.ambient,#personal::before,.contact::before{content:"";position:absolute;z-index:-2;inset:0;width:100%;height:100%}
-:is(.hero,#personal,.contact)::after{content:"";position:absolute;z-index:-1;inset:0}
+.ambient,.contact::before,.contact::after{content:"";position:absolute;z-index:-1;inset:0;width:100%;height:100%}
 .hero{margin-top:-69px;padding-block:calc(69px + clamp(20px,3vw,44px)) clamp(36px,5vw,72px)}
-.ambient{height:calc(100% + 160px);filter:saturate(1.7);-webkit-mask:linear-gradient(#000 45%,#0000);mask:linear-gradient(#000 45%,#0000)}
-.hero::after{bottom:-160px;background:var(--grain),linear-gradient(90deg,#0a0a0ac7,#0a0a0a66 55%,#0a0a0a33);-webkit-mask:linear-gradient(#000 40%,#0000);mask:linear-gradient(#000 40%,#0000)}
+.ambient{height:calc(100% + 160px)}
+.ambient,.lamp{pointer-events:none;will-change:transform}
 .hero .in{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:24px clamp(28px,5vw,72px);align-items:center}
 h1{font-size:clamp(34px,3.6vw,46px);line-height:1.1;letter-spacing:-.025em}
 .hero p{margin:10px 0 22px;max-width:32ch;color:var(--soft);font-size:18px;line-height:1.45;text-wrap:balance}
@@ -87,12 +86,7 @@ figcaption{color:var(--soft);font-size:16px}
 .grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:40px clamp(20px,2.4vw,32px)}
 .grid{isolation:isolate}
 .card{position:relative}
-.lamp{position:absolute;z-index:-1;inset:-18% -16% -4%;width:132%;height:122%;opacity:0;filter:saturate(1.6) brightness(1.35);pointer-events:none;transition:opacity .9s;-webkit-mask:radial-gradient(closest-side,#000 35%,#0000);mask:radial-gradient(closest-side,#000 35%,#0000)}
-.card:has(.shot.on) .lamp{opacity:.85}
-.card::before{transition:opacity .9s}
-#works .card:has(.shot.on)::before,#own:has(>:nth-child(2)) .card:has(.shot.on)::before{opacity:0}
-#works .card::before{content:"";position:absolute;z-index:-1;inset:-18% -16% 8%;background:radial-gradient(closest-side,var(--light,#777),#0000);opacity:.6}
-#works .card:hover::before{opacity:.9}
+.lamp{position:absolute;z-index:-1;inset:-18% -16% -4%;width:132%;height:122%}
 .shot{display:block;width:100%;padding:0;border:0;position:relative;aspect-ratio:16/9;overflow:hidden;border-radius:var(--r);background:#080808;box-shadow:0 0 0 1px #ffffff26}
 .shot video,.shot img{position:absolute;inset:0;height:100%;object-fit:cover;transition:opacity .45s,transform .8s var(--ease)}
 .shot.on img{opacity:0}
@@ -107,20 +101,15 @@ figcaption{color:var(--soft);font-size:16px}
 #own:has(>:only-child){display:block}
 #own>:only-child{display:grid;grid-template-columns:minmax(0,1.7fr) minmax(0,1fr);grid-template-rows:1fr auto auto 1fr;gap:0 clamp(24px,4vw,56px)}
 #personal{padding-block:clamp(64px,7vw,110px)}
-#personal::before{background:var(--still) center/cover;filter:blur(clamp(38px,4.5vw,110px)) saturate(1.25);transform:scaleX(1.2);-webkit-mask:linear-gradient(#0000 2%,#000 30%,#000 66%,#0000 98%);mask:linear-gradient(#0000 2%,#000 30%,#000 66%,#0000 98%)}
 #personal{overflow:clip}
-/* Two or more personal pieces: each one is lit by its own picture instead. */
-#personal:has(#own>:nth-child(2))::before{content:none}
-#own:has(>:nth-child(2)) .card::before{content:"";position:absolute;z-index:-1;inset:-12% -10% -6%;background:linear-gradient(var(--light,#0000),var(--light,#0000)),var(--still) center/cover;filter:blur(38px) saturate(1.4) brightness(.6);opacity:.85;mix-blend-mode:screen}
 #personal h2{position:relative;z-index:1}
 #personal :is(h2,h3,.from,.facts){text-shadow:0 1px 14px #000c}
-#personal::after{background:var(--grain),#0a0a0a52;-webkit-mask:linear-gradient(#0000,#000 25%,#000 75%,#0000);mask:linear-gradient(#0000,#000 25%,#000 75%,#0000)}
 #personal :is(.from,.facts){color:#ededeb}
 #own>:only-child .shot{grid-row:1/-1}
 /* ...and the light fills the whole section, not just the card. */
 #own>:only-child{position:static}
 #own>:only-child.wait{transform:none}
-#own>:only-child .lamp{inset:0;filter:saturate(1.25);width:100%;height:100%;-webkit-mask:linear-gradient(#0000 2%,#000 30%,#000 66%,#0000 98%);mask:linear-gradient(#0000 2%,#000 30%,#000 66%,#0000 98%)}
+#own>:only-child .lamp{inset:0;width:100%;height:100%}
 #own>:only-child h3{grid-area:2/2;margin:0;font-size:clamp(24px,2.4vw,32px)}
 #own>:only-child .facts{grid-area:3/2;margin-top:6px}
 
@@ -135,8 +124,8 @@ dd{font-size:20px;font-weight:600;line-height:1.35}
 .does .list{flex:1}
 
 .contact{margin-top:clamp(20px,3vw,40px);padding-block:clamp(90px,11vw,170px) clamp(56px,6vw,90px)}
-.contact::before{background:url(media/contact.webp) center 30%/cover;-webkit-mask:linear-gradient(#0000 1%,#000 30%,#000 60%,#0000 99%);mask:linear-gradient(#0000 1%,#000 30%,#000 60%,#0000 99%)}
-.contact::after{background:var(--grain),linear-gradient(#0a0a0a00,#0a0a0a26 26%,#0a0a0aad 46%,#0a0a0ab8)}
+.contact::before{background:url(media/contact.webp) center 30%/cover}
+.contact::after{background:linear-gradient(#0a0a0a 1%,#0a0a0a00 30%,#0a0a0a00 60%,#0a0a0a 99%),linear-gradient(#0a0a0a00,#0a0a0a26 26%,#0a0a0aad 46%,#0a0a0ab8)}
 .contact .in{text-shadow:0 1px 12px #000a;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:12px 40px}
 .contact h2{margin:0;font-size:clamp(32px,3.4vw,48px)}
 .ways div{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:0 20px;align-items:center;padding-block:16px;border-bottom:1px solid #ffffff4d}
@@ -237,7 +226,7 @@ dialog .shut{background:var(--accent);color:var(--on);font-weight:600}
 <header class="bar"><div class="in"><a class="name" href="#top">livresi</a><nav aria-label="Sections"><a href="#work">Work</a><a href="#about">About</a><a href="#contact">Contact</a></nav></div></header>
 
 <main id="top">
-<section class="hero"><canvas class="ambient" width="40" height="24" aria-hidden="true"></canvas><div class="in">
+<section class="hero"><canvas class="ambient" width="48" height="30" aria-hidden="true"></canvas><div class="in">
   <div><h1>Video&nbsp;Editor</h1>
   <p>Trailers, promos, music videos, social content and more.</p>
   <div class="go"><a class="btn main" href="#work">See my work</a><a class="btn" href="#contact">Contact me</a></div></div>
@@ -343,8 +332,10 @@ const reel = [
 
 {
   const $ = (s, r = document) => r.querySelector(s);
-  // Visitors who turned animations off, or are saving data, get no autoplay. They can still hover or press play.
-  const calm = matchMedia('(prefers-reduced-motion:reduce)').matches || !!navigator.connection?.saveData;
+  // The reel at the top always starts by itself, unless the visitor is saving data.
+  // With animations turned off, the cards stay still until hovered.
+  const saving = !!navigator.connection?.saveData;
+  const calm = matchMedia('(prefers-reduced-motion:reduce)').matches || saving;
   // No save menu and no dragging on the videos and pictures. This stops casual saving, not someone determined.
   for (const type of ['contextmenu', 'dragstart']) addEventListener(type, e => { if (e.target.closest?.('video,img,.shot,.clip')) e.preventDefault(); });
   // Some apps' built-in browsers on iPhone force every video into full screen, so nothing plays by itself there.
@@ -454,8 +445,8 @@ const reel = [
      until the top reel is out of view. Pausing the reel keeps all of them paused. */
   const clip = $('#clip'), hold = $('.hold');
   const silent = new Map([[clip, true]]);
-  let held = calm || forced;
-  const wants = v => silent.get(v) && (v === clip || !silent.get(clip)) && !held && !box.open;
+  let held = saving || forced;
+  const wants = v => silent.get(v) && (v === clip || !calm && !silent.get(clip)) && !held && !box.open;
   const settleAll = () => silent.forEach((on, v) => wants(v) ? play(v) : v.pause());
   const seen = new IntersectionObserver(list => {
     list.forEach(e => { silent.set(e.target, e.isIntersecting); if (!e.isIntersecting) e.target.pause(); });
@@ -467,11 +458,12 @@ const reel = [
   clip.addEventListener('play', tell); clip.addEventListener('pause', tell);
   hold.addEventListener('click', () => {
     const go = clip.paused;
-    held = calm || forced || !go;
+    held = saving || forced || !go;
     settleAll();
     go ? play(clip) : clip.pause();
   });
   seen.observe(clip);
+  document.addEventListener('visibilitychange', () => { if (!document.hidden && !held) settleAll(); }); // opened in a background tab: start when it's looked at
   // Clicking the reel with a mouse opens the video it is showing. Not on touch screens, where a scroll could set it off.
   clip.addEventListener('click', () => { if (!press.touch) pick(shown); });
 
@@ -575,45 +567,75 @@ const reel = [
   };
   count();
 
-  /* Light: a tiny, very soft copy of a clip, blended in slowly so it never flickers.
-     The top of the page follows the reel, and each card follows its own preview. */
-  const lamps = [];
-  const lamp = (canvas, video, still) => {
-    const glow = canvas.getContext('2d'), dab = Object.assign(document.createElement('canvas'), { width: 8, height: 5 }), soft = dab.getContext('2d', { willReadFrequently: true });
-    const paint = (from, mix) => {
-      soft.drawImage(from, 0, 0, 8, 5);
-      const d = soft.getImageData(0, 0, 8, 5).data; // bright shots are dimmed, so the words on top stay readable
-      let sum = 0;
-      for (let i = 0; i < d.length; i += 4) sum += d[i] * .3 + d[i + 1] * .59 + d[i + 2] * .11;
-      const dim = 1 - Math.min(1, 60 / (sum / 40 || 1));
-      soft.fillStyle = `rgb(0 0 0 / ${dim})`; soft.fillRect(0, 0, 8, 5);
-      glow.globalAlpha = mix; glow.imageSmoothingQuality = 'high';
-      glow.drawImage(dab, .5, .5, 7, 4, 0, 0, canvas.width, canvas.height);
-    };
-    const first = new Image();
-    first.onload = () => paint(first, 1);
-    first.src = still;
-    lamps.push([video, paint]);
+  /* Light: a tiny, very soft copy of a clip, blended in slowly so it never flickers. The top of the page
+     follows the reel, and each card follows its own preview. `shape` says how strong the light is at each
+     spot (x and y from 0 to 1), so the page itself has nothing to blur or fade. */
+  const ramp = (a, b, t) => { t = Math.min(1, Math.max(0, (t - a) / (b - a))); return t * t * (3 - 2 * t); };
+  const shapes = {
+    top: (x, y) => (1 - ramp(.4, 1, y)) * (.2 + .6 * ramp(0, 1.1, x)), // darker on the left, behind the words
+    wide: (x, y) => .68 * ramp(.02, .34, y) * (1 - ramp(.62, .98, y)),
+    card: (x, y) => 1 - ramp(.35, 1, Math.hypot(x - .5, y - .5) * 2)
   };
-  lamp($('.ambient'), clip, clip.poster);
-  setInterval(() => { if (!document.hidden) for (const [v, paint] of lamps) if (!v.paused && v.readyState > 1) paint(v, .1); }, 90);
+  const lamps = [], dab = Object.assign(document.createElement('canvas'), { width: 8, height: 5 }).getContext('2d', { willReadFrequently: true });
+  const look = from => { // 8 by 5 spots of colour. Bright shots are dimmed, so the words on top stay readable
+    dab.drawImage(from, 0, 0, 8, 5);
+    const d = dab.getImageData(0, 0, 8, 5).data, c = new Float32Array(120);
+    let sum = 0;
+    for (let i = 0, o = 0; i < 160; i += 4) { c[o++] = d[i]; c[o++] = d[i + 1]; c[o++] = d[i + 2]; sum += d[i] * .3 + d[i + 1] * .59 + d[i + 2] * .11; }
+    const dim = Math.min(1, 60 / (sum / 40 || 1));
+    return c.map((v, i) => { const g = i - i % 3, l = (c[g] * .3 + c[g + 1] * .59 + c[g + 2] * .11); return Math.max(0, l + (v - l) * 1.6) * dim; });
+  };
+  const lamp = (canvas, video, still, light, shape) => {
+    const { width: W, height: H } = canvas, g = canvas.getContext('2d'), out = g.createImageData(W, H), spots = [];
+    for (let y = 0; y < H; y++) for (let x = 0; x < W; x++) {
+      const u = x / (W - 1), v = y / (H - 1), fx = u * 7, fy = v * 4, ax = Math.min(6, fx | 0), ay = Math.min(3, fy | 0), tx = ramp(0, 1, fx - ax), ty = ramp(0, 1, fy - ay), o = (ay * 8 + ax) * 3;
+      spots.push([o, (1 - tx) * (1 - ty), tx * (1 - ty), (1 - tx) * ty, tx * ty]);
+      out.data[(y * W + x) * 4 + 3] = 255 * shapes[shape](u, v);
+    }
+    const draw = c => {
+      for (let p = 0; p < spots.length; p++) {
+        const [o, a, b, d, e] = spots[p];
+        for (let k = 0; k < 3; k++) out.data[p * 4 + k] = 10 + a * c[o + k] + b * c[o + 3 + k] + d * c[o + 24 + k] + e * c[o + 27 + k];
+      }
+      g.putImageData(out, 0, 0);
+    };
+    const me = { video, draw, now: null, rest: null, goal: null, at: 0 };
+    const start = from => { me.rest = look(from); if (!me.now) { me.now = me.rest.slice(); draw(me.now); } };
+    if (light) { dab.canvas.width = 8; dab.fillStyle = light; dab.fillRect(0, 0, 8, 5); start(dab.canvas); }
+    else { const first = new Image(); first.onload = () => start(first); first.src = still; }
+    lamps.push(me);
+  };
+  lamp($('.ambient'), clip, clip.poster, '', 'top');
+  setInterval(() => {
+    if (document.hidden) return;
+    const t = performance.now();
+    for (const l of lamps) {
+      if (!l.now) continue;
+      const on = l.video && !l.video.paused && l.video.readyState > 1;
+      if (on && t - l.at > 240) { l.at = t; l.goal = look(l.video); } // reading a frame is the slow part, so not every time
+      if (!on) l.goal = l.video === clip ? null : l.rest; // the reel holds its light when paused, a card goes back to its own
+      if (!l.goal) continue;
+      let far = 0;
+      for (let i = 0; i < 120; i++) { const d = l.goal[i] - l.now[i]; l.now[i] += d * .14; far = Math.max(far, Math.abs(d)); }
+      if (far > 1) l.draw(l.now);
+    }
+  }, 110);
 
-  const card = w => {
+  const card = (w, i, list) => {
     const el = document.createElement('article');
     el.className = 'card';
-    el.innerHTML = `<canvas class="lamp" width="40" height="24" aria-hidden="true"></canvas><button class="shot" type="button" aria-label="Play ${w.title}"><video muted loop playsinline tabindex="-1" aria-hidden="true"></video><img src="media/${w.cover}" alt="" decoding="async"></button>
+    el.innerHTML = `<canvas class="lamp" width="48" height="30" aria-hidden="true"></canvas><button class="shot" type="button" aria-label="Play ${w.title}"><video muted loop playsinline tabindex="-1" aria-hidden="true"></video><img src="media/${w.cover}" alt="" decoding="async"></button>
       <h3><button type="button" aria-label="Play ${w.title}">${w.title}</button></h3>${w.client ? `<p class="from">${w.client}</p>` : ''}
       <p class="facts">${[w.length, w.views && views(w), w.date].filter(Boolean).map(t => `<span>${t}</span>`).join('')}</p>`;
-    if (w.light) el.style.setProperty('--light', w.light);
-    el.style.setProperty('--still', `url(media/${w.cover})`);
     const v = $('video', el), shot = $('.shot', el);
     if (w.youtube && w.views) refresh(w, el);
     v.muted = true;
+    lamp($('.lamp', el), v, 'media/' + w.cover, w.light, list === personal && list.length === 1 ? 'wide' : 'card');
     v.addEventListener('playing', () => shot.classList.add('on')); // the cover fades out, and back in when it stops
     v.addEventListener('pause', () => shot.classList.remove('on'));
     for (const b of [shot, $('h3 button', el)]) b.addEventListener('click', e => stray(e) || pick(w)); // the picture, or the words of the title themselves
     if (w.preview && !touch) {
-      sleepy(v, w.preview); lamp($('.lamp', el), v, 'media/' + w.cover);
+      sleepy(v, w.preview);
       shot.addEventListener('pointerenter', e => { if (e.pointerType === 'mouse') play(v); });
       shot.addEventListener('pointerleave', () => { if (!wants(v)) v.pause(); });
       silent.set(v, false); seen.observe(v);
@@ -623,7 +645,6 @@ const reel = [
   $('#works').append(...works.map(card));
   $('#own').append(...personal.map(card));
   $('#personal').hidden = !personal.length;
-  if (personal[0]) $('#personal').style.setProperty('--still', `url(media/${personal[0].cover})`);
 
   $('#ways').innerHTML = contacts.map((c, i) => {
     const web = c.href?.startsWith('http');
