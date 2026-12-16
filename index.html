@@ -354,7 +354,8 @@ const reel = [
     let iv, info, link, busy = false, opened = false;
     const read = async (from, to, tries = 0) => {
       try {
-        const r = await fetch('media/' + name, { headers: { Range: `bytes=${from}-${to - 1}` }, signal });
+        // no-store: browsers can mix up saved pieces of a file, and then the video never starts
+        const r = await fetch('media/' + name, { cache: 'no-store', headers: { Range: `bytes=${from}-${to - 1}` }, signal });
         if (!r.ok) throw Error(r.status);
         const b = await r.arrayBuffer();
         return r.status === 206 ? b : b.slice(from, to);
@@ -389,7 +390,7 @@ const reel = [
         for (const p of info.list) all.push(await part(p));
         if (signal.aborted) return;
         use(new Blob(all, { type: 'video/mp4' })); ready();
-      })().catch(() => {});
+      })().catch(() => { if (!signal.aborted && v.rearm) { v.stop(); v.rearm(); } }); // a silent clip that failed: Play tries again
       return;
     }
 
@@ -439,7 +440,10 @@ const reel = [
     use(media);
   };
   const play = v => { v.wake?.(); v.play().catch(() => {}); };
-  const sleepy = (v, name) => v.wake = () => { v.wake = null; load(v, name, () => wants(v) && play(v)); }; // nothing is fetched until it first plays
+  const sleepy = (v, name) => { // nothing is fetched until it first plays
+    v.rearm = () => v.wake = () => { v.wake = null; load(v, name, () => wants(v) && play(v)); };
+    v.rearm();
+  };
 
   /* Silent clips: play while on screen, stop while the player is open. The cards wait
      until the top reel is out of view. Pausing the reel keeps all of them paused. */
@@ -455,7 +459,7 @@ const reel = [
 
   const tell = () => hold.textContent = clip.paused ? 'Play' : 'Pause';
   clip.muted = true; sleepy(clip, 'hero.bin'); tell();
-  clip.addEventListener('play', tell); clip.addEventListener('pause', tell);
+  for (const e of ['play', 'pause', 'emptied']) clip.addEventListener(e, tell);
   hold.addEventListener('click', () => {
     const go = clip.paused;
     held = saving || forced || !go;
