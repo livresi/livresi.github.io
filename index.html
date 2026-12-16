@@ -5,112 +5,154 @@
 <title>livresi portfolio</title>
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="description" content="livresi is a video editor. Trailers, promos, music videos, social content and visuals.">
-<meta name="theme-color" content="#ffffff">
+<meta name="theme-color" content="#0a0a0a">
 <meta property="og:type" content="website">
 <meta property="og:title" content="livresi, Video Editor">
 <meta property="og:description" content="Trailers, promos, music videos, social content and visuals.">
 <meta property="og:url" content="https://livresi.github.io/">
-<meta property="og:image" content="https://livresi.github.io/media/share.jpg?v=2">
+<meta property="og:image" content="https://livresi.github.io/media/share.jpg?v=3">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <link rel="canonical" href="https://livresi.github.io/">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%230a0a0a'/%3E%3Cpath d='M12 9l11 7-11 7z' fill='%23fff'/%3E%3C/svg%3E">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230a0a0a'/%3E%3Cpath d='M12 9l11 7-11 7z' fill='%23fff'/%3E%3C/svg%3E">
 <link rel="preload" as="image" href="media/hero.webp">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600&display=swap">
 <style>
-:root{color-scheme:light;--black:#0a0a0a;--white:#fff;--soft:#5c5c5c;--rule:#e4e4e4}
+/* Colours: change them here. */
+:root{color-scheme:dark;--bg:#0a0a0a;--panel:#ffffff1c;--ink:#f5f5f4;--soft:#b4b4b2;--line:#ffffff24;--accent:#fff;--on:#0a0a0a;--r:14px;
+--grain:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 .05 0 0 0 -.017'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)'/%3E%3C/svg%3E")}
 *{box-sizing:border-box;min-width:0}
-html{scroll-behavior:smooth;scroll-padding-top:60px;-webkit-text-size-adjust:100%}
-body{margin:0;background:var(--white);color:var(--black);font:15px/1.6 "Instrument Sans","Helvetica Neue",Arial,sans-serif;overflow-x:clip}
-h1,h2,h3,p,dl,dd{margin:0}
-h1,h2,h3{font-weight:600;line-height:1.3}
-h2,h3{font-size:inherit}
+html{scroll-behavior:smooth;scroll-padding-top:84px;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 "Figtree","Helvetica Neue",Arial,sans-serif;overflow-x:clip}
+h1,h2,h3,p,dl,dd,ul,figure{margin:0}
+h1,h2,h3{font-weight:600;line-height:1.2;letter-spacing:-.015em}
+h2{font-size:clamp(26px,2.4vw,34px)}
+h3{font-size:20px}
 p{text-wrap:pretty}
 img,video{display:block;width:100%;-webkit-touch-callout:none;-webkit-user-drag:none}
 button{font:inherit;color:inherit;cursor:pointer}
-::selection{background:var(--black);color:var(--white)}
-.contact ::selection,footer ::selection{background:var(--white);color:var(--black)}
-:focus-visible{outline:2px solid var(--black);outline-offset:3px}
-dialog :focus-visible,.contact :focus-visible,footer :focus-visible{outline-color:var(--white)}
-.in{width:min(1200px,100% - max(10vw,40px));margin-inline:auto}
-section{padding-block:clamp(44px,5.5vw,80px)}
-section .in{display:grid;grid-template-columns:clamp(130px,15vw,200px) minmax(0,1fr);gap:24px clamp(24px,4vw,56px)}
-.skip{position:absolute;left:8px;top:-60px;z-index:3;padding:10px 16px;background:var(--black);color:var(--white)}
+::selection{background:var(--accent);color:var(--on)}
+:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+.in{width:min(1160px,100% - max(8vw,40px));margin-inline:auto}
+section{padding-block:clamp(36px,4.5vw,64px)}
+section h2{margin-bottom:clamp(20px,2.2vw,30px)}
+.skip{position:absolute;left:8px;top:-70px;z-index:3;padding:10px 18px;border-radius:99px;background:var(--accent);color:var(--on)}
 .skip:focus{top:8px}
 
-.bar{position:sticky;top:0;z-index:2;background:var(--white);border-bottom:1px solid #0000;transition:border-color .2s}
-.bar.down{border-color:var(--rule)}
-.bar .in{display:flex;justify-content:space-between;align-items:center;height:60px}
+.bar{position:sticky;top:0;z-index:2;border-bottom:1px solid #0000;transition:border-color .25s,background .25s}
+.bar.down{border-color:#ffffff14;background:#0a0a0ad9;-webkit-backdrop-filter:blur(18px) saturate(1.4);backdrop-filter:blur(18px) saturate(1.4)}
+.bar .in{display:flex;justify-content:space-between;align-items:center;height:68px}
 .bar a{display:inline-flex;align-items:center;min-height:44px;text-decoration:none;color:inherit}
-.bar nav{display:flex;gap:clamp(18px,3vw,32px);font-size:14px}
-.bar nav a{background:linear-gradient(currentColor,currentColor) 0 calc(100% - 9px)/0 1px no-repeat;transition:background-size .35s var(--ease)}
-.bar nav a:hover,.bar nav a[aria-current]{background-size:100% 1px}
-.name{font-weight:600}
+.bar nav{display:flex;gap:4px;margin-right:-16px;font-size:16px}
+.bar nav a{padding:0 16px;border-radius:99px;color:#d2d2d0;transition:background .25s,color .25s}
+.bar nav a:hover{color:var(--ink)}
+.bar nav a[aria-current]{background:var(--panel);color:var(--ink)}
+.name{font-size:19px;font-weight:600}
 
-.hero{padding-block:clamp(28px,4vw,56px) clamp(48px,6vw,88px)}
-.hero .in{grid-template-columns:minmax(0,1fr) minmax(0,1.6fr);gap:32px clamp(32px,5vw,80px);align-items:center}
-h1{font-size:clamp(30px,2.5vw,38px);line-height:1.15;letter-spacing:-.02em}
-.hero p{margin:12px 0 26px;max-width:32ch;text-wrap:balance;color:var(--soft)}
-.go{display:flex;flex-wrap:wrap;align-items:center;gap:8px 24px}
-.btn{display:inline-flex;align-items:center;min-height:44px;font-size:14px;font-weight:500;color:inherit;text-underline-offset:5px;text-decoration-thickness:1px}
-.btn:hover{text-decoration-thickness:2px}
-.btn.main{padding:0 20px;background:var(--black);color:var(--white);text-decoration:none;transition:background .25s,transform .25s var(--ease)}
-.btn.main:hover{background:#3a3a3a}
-.btn.main:active{transform:scale(var(--shrink))}
-.clip{position:relative;aspect-ratio:16/9;overflow:hidden;background:var(--black)}
+/* Light. Every section is lit by its own video: the top follows the reel as it plays. */
+.hero,#personal,.contact{position:relative;isolation:isolate}
+.ambient,#personal::before,.contact::before{content:"";position:absolute;z-index:-2;inset:0;width:100%;height:100%}
+:is(.hero,#personal,.contact)::after{content:"";position:absolute;z-index:-1;inset:0}
+.hero{margin-top:-69px;padding-block:calc(69px + clamp(20px,3vw,44px)) clamp(36px,5vw,72px)}
+.ambient{height:calc(100% + 160px);filter:saturate(1.7);-webkit-mask:linear-gradient(#000 45%,#0000);mask:linear-gradient(#000 45%,#0000)}
+.hero::after{bottom:-160px;background:var(--grain),linear-gradient(90deg,#0a0a0ac7,#0a0a0a66 55%,#0a0a0a33);-webkit-mask:linear-gradient(#000 40%,#0000);mask:linear-gradient(#000 40%,#0000)}
+.hero .in{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:24px clamp(28px,5vw,72px);align-items:center}
+h1{font-size:clamp(34px,3.6vw,46px);line-height:1.1;letter-spacing:-.025em}
+.hero p{margin:10px 0 22px;max-width:32ch;color:var(--soft);font-size:18px;line-height:1.45;text-wrap:balance}
+.go{display:flex;flex-wrap:wrap;gap:10px}
+.btn{display:inline-flex;align-items:center;min-height:46px;padding:0 22px;border-radius:99px;background:var(--panel);font-weight:600;font-size:16px;color:inherit;text-decoration:none;transition:filter .25s,transform .25s var(--ease)}
+.btn.main{background:var(--accent);color:var(--on)}
+.btn:hover{filter:brightness(1.1)}
+.btn:active{transform:scale(var(--shrink))}
+.stage{position:relative;isolation:isolate;width:100%}
+.clip{position:relative;aspect-ratio:16/9;overflow:hidden;border-radius:var(--r);background:#080808;box-shadow:0 24px 70px #000a}
 .clip video{height:100%;object-fit:cover}
-.now{display:flex;justify-content:space-between;gap:20px;margin-top:4px}
-.now button{min-height:44px;padding:0;border:0;background:none;text-underline-offset:5px;text-decoration-thickness:1px}
-.which{min-height:44px;display:grid;align-items:center;font-weight:600;text-align:left}
+@media(hover:hover){.clip{cursor:pointer}}
+.now{display:flex;justify-content:space-between;align-items:center;gap:20px;margin-top:10px}
+.which{min-height:44px;display:grid;align-items:center;font-weight:600}
 .line{grid-area:1/1;justify-self:start;display:flex;align-items:baseline;gap:0 12px;white-space:pre}
 .line>span{overflow:clip}
-.line .kind{color:var(--soft);font-size:14px;font-weight:400}
+.line .kind{color:var(--soft);font-size:16px;font-weight:400}
 .which b{display:inline-block;white-space:pre;font-weight:inherit;animation:letter-in .45s var(--ease) calc(var(--n)*10ms + .22s) backwards}
 .which .out b{animation:letter-out .2s ease-in calc(var(--n)*4ms) forwards}
-.hold{font-size:14px;text-decoration-line:underline}
-.hold:hover{text-decoration-thickness:2px}
-figure{margin:0}
-figcaption{margin-top:-8px;color:var(--soft);font-size:14px;text-wrap:balance}
+.hold,.ways button,.ways a.open,dialog button,dialog a{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:0 20px;border:0;border-radius:99px;background:var(--panel);color:var(--ink);font-size:16px;font-weight:500;text-decoration:none;transition:filter .25s}
+.hold{min-width:88px}
+:is(.hold,.ways button,.ways a.open,dialog button,dialog a):hover{filter:brightness(1.12)}
+figcaption{color:var(--soft);font-size:16px}
 
-.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:40px clamp(18px,2.4vw,32px)}
+#work{position:relative;z-index:1;overflow-x:clip}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:40px clamp(20px,2.4vw,32px)}
+.grid{isolation:isolate}
 .card{position:relative}
-.shot{display:block;width:100%;padding:0;border:0;position:relative;aspect-ratio:16/9;overflow:hidden;background:var(--black)}
+.lamp{position:absolute;z-index:-1;inset:-18% -16% -4%;width:132%;height:122%;opacity:0;filter:saturate(1.6) brightness(1.35);pointer-events:none;transition:opacity .9s;-webkit-mask:radial-gradient(closest-side,#000 35%,#0000);mask:radial-gradient(closest-side,#000 35%,#0000)}
+.card:has(.shot.on) .lamp{opacity:.85}
+.card::before{transition:opacity .9s}
+#works .card:has(.shot.on)::before,#own:has(>:nth-child(2)) .card:has(.shot.on)::before{opacity:0}
+#works .card::before{content:"";position:absolute;z-index:-1;inset:-18% -16% 8%;background:radial-gradient(closest-side,var(--light,#777),#0000);opacity:.6}
+#works .card:hover::before{opacity:.9}
+.shot{display:block;width:100%;padding:0;border:0;position:relative;aspect-ratio:16/9;overflow:hidden;border-radius:var(--r);background:#080808;box-shadow:0 0 0 1px #ffffff26}
 .shot video,.shot img{position:absolute;inset:0;height:100%;object-fit:cover;transition:opacity .45s,transform .8s var(--ease)}
 .shot.on img{opacity:0}
 .shot:hover :is(video,img){transform:scale(var(--zoom))}
-.shot i{position:absolute;left:12px;bottom:12px;width:48px;height:48px;border-radius:50%;background:var(--white);transform:scale(.8);transform-origin:0 100%;transition:transform .4s var(--ease)}
-.shot i::after{content:"";position:absolute;left:19px;top:16px;border-left:13px solid var(--black);border-block:8px solid #0000}
-.shot:hover i{transform:scale(.95)}
-.card h3{margin-top:14px}
-.card h3 button{padding:0;border:0;background:none;font-weight:600;text-align:left;text-underline-offset:4px} /* only as big as its words */
-.card h3 button:hover{text-decoration:underline 1px}
-.from,.facts{color:var(--soft);font-size:14px}
-.facts{display:flex;flex-wrap:wrap;gap:2px 16px;font-variant-numeric:tabular-nums}
+.card h3{margin-top:18px}
+.card h3 button{padding:0;border:0;background:none;font-weight:600;text-align:left;text-underline-offset:5px} /* only as big as its words */
+.card h3 button:hover{text-decoration:underline 2px}
+.from,.facts{color:var(--soft);font-size:16px}
+.from{margin-top:4px}
+.facts{display:flex;flex-wrap:wrap;gap:2px 18px;font-variant-numeric:tabular-nums}
+/* A single personal piece gets the full width, with its name beside it. */
+#own:has(>:only-child){display:block}
+#own>:only-child{display:grid;grid-template-columns:minmax(0,1.7fr) minmax(0,1fr);grid-template-rows:1fr auto auto 1fr;gap:0 clamp(24px,4vw,56px)}
+#personal{padding-block:clamp(64px,7vw,110px)}
+#personal::before{background:var(--still) center/cover;filter:blur(clamp(38px,4.5vw,110px)) saturate(1.25);transform:scaleX(1.2);-webkit-mask:linear-gradient(#0000 2%,#000 30%,#000 66%,#0000 98%);mask:linear-gradient(#0000 2%,#000 30%,#000 66%,#0000 98%)}
+#personal{overflow:clip}
+/* Two or more personal pieces: each one is lit by its own picture instead. */
+#personal:has(#own>:nth-child(2))::before{content:none}
+#own:has(>:nth-child(2)) .card::before{content:"";position:absolute;z-index:-1;inset:-12% -10% -6%;background:linear-gradient(var(--light,#0000),var(--light,#0000)),var(--still) center/cover;filter:blur(38px) saturate(1.4) brightness(.6);opacity:.85;mix-blend-mode:screen}
+#personal h2{position:relative;z-index:1}
+#personal :is(h2,h3,.from,.facts){text-shadow:0 1px 14px #000c}
+#personal::after{background:var(--grain),#0a0a0a52;-webkit-mask:linear-gradient(#0000,#000 25%,#000 75%,#0000);mask:linear-gradient(#0000,#000 25%,#000 75%,#0000)}
+#personal :is(.from,.facts){color:#ededeb}
+#own>:only-child .shot{grid-row:1/-1}
+/* ...and the light fills the whole section, not just the card. */
+#own>:only-child{position:static}
+#own>:only-child.wait{transform:none}
+#own>:only-child .lamp{inset:0;filter:saturate(1.25);width:100%;height:100%;-webkit-mask:linear-gradient(#0000 2%,#000 30%,#000 66%,#0000 98%);mask:linear-gradient(#0000 2%,#000 30%,#000 66%,#0000 98%)}
+#own>:only-child h3{grid-area:2/2;margin:0;font-size:clamp(24px,2.4vw,32px)}
+#own>:only-child .facts{grid-area:3/2;margin-top:6px}
 
-.about dl{display:flex;flex-wrap:wrap;gap:16px 48px}
-dt{color:var(--soft);font-size:14px}
-dd{font-weight:500}
-.list{border-top:1px solid var(--rule)}
-.list div{padding:13px 0;border-bottom:1px solid var(--rule)}
-.list h3{font-weight:500}
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(32px,6vw,96px)}
+.about dl{display:grid;gap:22px}
+dt{color:var(--soft);font-size:16px}
+dd{font-size:20px;font-weight:600;line-height:1.35}
+#total{font-size:clamp(56px,7vw,96px);line-height:1.05;letter-spacing:-.035em;margin-left:-.04em}
+.list{display:grid;align-content:space-between;gap:12px}
+.list h3{font-size:clamp(20px,1.9vw,25px);font-weight:500}
+.does{display:flex;flex-direction:column}
+.does .list{flex:1}
 
-.contact{margin-top:clamp(20px,3vw,40px);background:var(--black);color:var(--white)}
-.ways{border-top:1px solid #333}
-.ways div{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.6fr) 64px;gap:0 24px;align-items:center;min-height:52px;border-bottom:1px solid #333}
-.ways dt{color:#b5b5b5}
-.ways dd{overflow-wrap:anywhere}
-.ways a,.ways button{display:inline-flex;align-items:center;justify-self:end;min-height:44px;padding:0;border:0;background:none;color:inherit;font-size:14px;text-decoration:underline 1px;text-underline-offset:5px}
-.ways dd a{font-size:inherit;font-weight:500}
-.ways a:hover,.ways button:hover{text-decoration-thickness:2px}
-footer{position:relative;margin-top:-1px;padding-block:0 28px;background:var(--black);color:#b5b5b5;font-size:13px}
-footer .in{display:flex;flex-wrap:wrap;align-items:flex-start;justify-content:space-between;gap:4px 32px}
-footer a{display:inline-flex;align-items:center;min-height:24px;color:inherit;text-underline-offset:4px}
-footer a:hover{color:var(--white)}
+.contact{margin-top:clamp(20px,3vw,40px);padding-block:clamp(90px,11vw,170px) clamp(56px,6vw,90px)}
+.contact::before{background:url(media/contact.webp) center 30%/cover;-webkit-mask:linear-gradient(#0000 1%,#000 30%,#000 60%,#0000 99%);mask:linear-gradient(#0000 1%,#000 30%,#000 60%,#0000 99%)}
+.contact::after{background:var(--grain),linear-gradient(#0a0a0a00,#0a0a0a26 26%,#0a0a0aad 46%,#0a0a0ab8)}
+.contact .in{text-shadow:0 1px 12px #000a;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:12px 40px}
+.contact h2{margin:0;font-size:clamp(32px,3.4vw,48px)}
+.ways div{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:0 20px;align-items:center;padding-block:16px;border-bottom:1px solid #ffffff4d}
+.ways div:first-child{padding-top:4px}
+.ways div:last-child{border:0;padding-bottom:0}
+.ways dt{color:#e2e2e0}
+.ways dd{grid-area:2/1;overflow-wrap:anywhere}
+.ways div :is(button,a.open){text-shadow:none;grid-area:1/2/3/3;min-width:92px;background:var(--accent);color:var(--on)}
+.ways dd a{color:inherit;text-decoration:none}
+.ways dd a:hover{text-decoration:underline 2px;text-underline-offset:5px}
+footer{padding-block:4px 36px;color:var(--soft);font-size:15px}
+footer .in{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:4px 32px}
+footer a{display:inline-flex;align-items:center;min-height:44px;color:inherit;text-underline-offset:4px}
+footer a:hover{color:var(--ink)}
 
-dialog{width:min(1200px,100vw - 32px,(100dvh - 110px)*16/9);max-width:none;max-height:none;margin:auto;padding:0;border:0;overflow:hidden;background:var(--black);color:var(--white)}
+dialog{width:min(1200px,100vw - 32px,(100dvh - 120px)*16/9);max-width:none;max-height:none;margin:auto;padding:0;border:0;overflow:hidden;border-radius:var(--r);background:#161616;color:var(--ink)}
 dialog::backdrop{background:#000d}
 dialog:not([open]){pointer-events:none}
 dialog,dialog::backdrop{opacity:0;transition:opacity .3s,transform .4s var(--ease),display .3s allow-discrete,overlay .3s allow-discrete}
@@ -121,53 +163,71 @@ dialog[open],dialog[open]::backdrop{opacity:1;transform:none}
   dialog[open]{transform:translateY(var(--rise)) scale(var(--shrink))}
 }
 dialog video{aspect-ratio:16/9;background:#000}
-dialog div{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:0 20px;padding:8px 8px 8px 18px;font-size:14px}
-dialog h3 small{margin-left:12px;font-size:inherit;font-weight:400;color:#b5b5b5}
-dialog span{display:flex;align-items:center;gap:20px;margin-left:auto}
-dialog a,dialog button{display:inline-flex;align-items:center;min-height:44px;padding:0;border:0;background:none;color:inherit;text-decoration:underline 1px;text-underline-offset:5px}
-dialog a:hover,dialog button:hover{text-decoration-thickness:2px}
-dialog .shut{padding:0 18px;background:var(--white);color:var(--black);font-weight:500;text-decoration:none}
-dialog .shut:hover{background:#d6d6d6}
+dialog div{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:0 20px;padding:12px 12px 12px 22px}
+dialog h3{font-size:18px}
+dialog h3 small{margin-left:10px;font-size:16px;font-weight:400;color:var(--soft)}
+dialog span{display:flex;align-items:center;gap:8px;margin-left:auto}
+dialog :is(button,a){background:#2b2b2b}
+dialog .shut{background:var(--accent);color:var(--on);font-weight:600}
 [hidden]{display:none!important}
 
-@media(min-width:1600px){
-  body{font-size:16px}
-  .in{width:min(1360px,100% - 10vw)}
+@media(min-width:1800px){
+  body{font-size:18px}
+  .in{width:min(1440px,84vw)}
+  h1{font-size:54px}
+  .hero p{font-size:20px}
 }
-@media(max-width:760px){
-  section .in,.hero .in{grid-template-columns:minmax(0,1fr);gap:18px}
-  .hero .in{gap:28px}
+@media(min-width:2300px){
+  body{font-size:20px}
+  .in{width:1680px}
+  h1{font-size:62px}
+  h2{font-size:40px}
+  h3{font-size:23px}
+  dd{font-size:23px}
+  .hero p{font-size:22px}
+  :is(.bar nav,.btn,.from,.facts,figcaption,dt,.line .kind,.hold,.ways button,.ways a.open){font-size:18px}
+  .list h3{font-size:29px}
+  footer{font-size:17px}
 }
-@media(max-width:560px){
+@media(max-width:820px){
+  .two,.contact .in{grid-template-columns:minmax(0,1fr)}
+}
+@media(max-width:700px){
+  .hero .in{grid-template-columns:minmax(0,1fr)}
+}
+@media(max-width:600px){
   .grid{grid-template-columns:minmax(0,1fr)}
-  .ways div{grid-template-columns:minmax(0,1fr) auto;gap:0 16px;padding-block:8px}
-  .now{align-items:flex-start}
-  .now .which{padding:11px 0 9px}
+  .bar nav{margin-right:-12px;gap:0}
+  .bar nav a{padding:0 12px}
   .line{flex-direction:column}
-  .ways dt{grid-column:1/-1}
-  .ways dd{margin-block:-6px}
-  dialog div{padding-left:14px}
-  dialog h3{flex:1 0 100%;padding-top:6px}
+  #own>:only-child{display:block}
+  #own>:only-child h3{margin-top:18px}
+  .ways div{gap:0 12px}
+  .ways dd{font-size:17px}
+  .ways div :is(button,a.open){min-width:76px;padding:0 14px}
+  dialog div{padding:12px}
+  dialog h3{flex:1 0 100%;padding:2px 6px 10px}
   dialog span{flex:1;margin:0}
+  dialog :is(button,a){padding:0 16px}
   dialog .shut{margin-left:auto}
 }
+.hero :is(p,.kind,figcaption){color:#d4d4d2}
 /* Motion. Things fade in and rise a little, once. With animations turned off
    in the visitor's settings they only fade, and nothing moves. */
 :root{--ease:cubic-bezier(.2,.7,.2,1);--rise:18px;--zoom:1.035;--shrink:.975;--lift:100%}
 @keyframes enter{from{opacity:0;transform:translateY(var(--rise))}}
 @keyframes letter-in{from{opacity:0;transform:translateY(var(--lift))}}
 @keyframes letter-out{to{opacity:0;transform:translateY(calc(var(--lift)*-1))}}
-.hero :is(h1,p,.go,figure){animation:enter .9s var(--ease) backwards}
+.hero :is(h1,p,.go,.clip,.now,figcaption){animation:enter .9s var(--ease) backwards}
 .hero p{animation-delay:.08s}
 .hero .go{animation-delay:.16s}
-.hero figure{animation-delay:.12s}
+.hero :is(.clip,.now,figcaption){animation-delay:.12s}
 .wait{opacity:0;transform:translateY(var(--rise))}
 .shown{transition:opacity .7s,transform .8s var(--ease);transition-delay:calc(var(--i)*70ms)}
 @media print{.wait{opacity:1;transform:none}}
 @media(prefers-reduced-motion:reduce){
   :root{--rise:0px;--zoom:1;--shrink:1;--lift:0%}
   html{scroll-behavior:auto}
-  .bar nav a{transition:none}
 }
 </style>
 </head>
@@ -177,13 +237,11 @@ dialog .shut:hover{background:#d6d6d6}
 <header class="bar"><div class="in"><a class="name" href="#top">livresi</a><nav aria-label="Sections"><a href="#work">Work</a><a href="#about">About</a><a href="#contact">Contact</a></nav></div></header>
 
 <main id="top">
-<section class="hero"><div class="in">
-  <div>
-    <h1>Video&nbsp;Editor</h1>
-    <p>Trailers, promos, music videos, social content and more.</p>
-    <div class="go"><a class="btn main" href="#work">See my work</a><a class="btn" href="#contact">Contact me</a></div>
-  </div>
-  <figure><div class="clip"><video id="clip" poster="media/hero.webp" muted loop playsinline aria-label="Silent clips from all my work"></video></div><div class="now"><div class="which" role="img"></div><button class="hold" type="button">Pause</button></div><figcaption>Short clips from all my work.</figcaption></figure>
+<section class="hero"><canvas class="ambient" width="40" height="24" aria-hidden="true"></canvas><div class="in">
+  <div><h1>Video&nbsp;Editor</h1>
+  <p>Trailers, promos, music videos, social content and more.</p>
+  <div class="go"><a class="btn main" href="#work">See my work</a><a class="btn" href="#contact">Contact me</a></div></div>
+  <figure class="stage"><div class="clip"><video id="clip" poster="media/hero.webp" muted loop playsinline aria-label="Silent clips from all my work"></video></div><div class="now"><div class="which" role="img"></div><button class="hold" type="button">Pause</button></div><figcaption>Short clips from all my work.</figcaption></figure>
 </div></section>
 
 <section id="work"><div class="in">
@@ -196,23 +254,22 @@ dialog .shut:hover{background:#d6d6d6}
   <div class="grid" id="own"></div>
 </div></section>
 
-<section class="about" id="about"><div class="in">
-  <h2>About me</h2>
+<section class="about" id="about"><div class="in two">
   <div>
+    <h2>About me</h2>
     <dl><div><dt>Views on the videos here</dt><dd id="total">176K+</dd></div><div><dt>I work in</dt><dd>After Effects, Blender and FL Studio</dd></div><div><dt>I also have experience in</dt><dd>Sound design</dd></div></dl>
   </div>
-</div></section>
-
-<section><div class="in">
-  <h2>What I do</h2>
-  <div class="list">
-    <div><h3>Trailers and teasers</h3></div>
-    <div><h3>Promos and ads</h3></div>
-    <div><h3>Music videos</h3></div>
-    <div><h3>YouTube and social media</h3></div>
-    <div><h3>Thumbnails and visual effects</h3></div>
-    <div><h3>Sound design</h3></div>
-    <div><h3>And more</h3></div>
+  <div class="does">
+    <h2>What I do</h2>
+    <div class="list">
+      <div><h3>Trailers and teasers</h3></div>
+      <div><h3>Promos and ads</h3></div>
+      <div><h3>Music videos</h3></div>
+      <div><h3>YouTube and social media</h3></div>
+      <div><h3>Thumbnails and visual effects</h3></div>
+      <div><h3>Sound design</h3></div>
+      <div><h3>And more</h3></div>
+    </div>
   </div>
 </div></section>
 
@@ -235,6 +292,8 @@ dialog .shut:hover{background:#d6d6d6}
      file    = the video in media/ (a scrambled copy of a 1080p mp4, under 32 MB)
      cover   = the picture shown before it plays
      preview = a short silent clip for the card (about 5 seconds, small file)
+     light   = the colour glowing behind the card, taken from the video. Personal pieces
+               use their cover's own colours, so there it's only needed if the cover is black
 
    personal: your own pieces, same kind of block. The Personal work section
      stays hidden while this is empty. client, views and youtube can be left out.
@@ -254,13 +313,13 @@ const contacts = [
 const works = [
   {
     title: 'Update 4.5 teaser', client: 'Universal Tower Defense X',
-    file: 'teaser.bin', cover: 'teaser-cover.webp?v=3', preview: 'teaser-preview.bin',
+    file: 'teaser.bin', cover: 'teaser-cover.webp?v=3', preview: 'teaser-preview.bin', light: '#c8871a',
     length: '2:00', views: 129552, date: 'Dec 2026',
     youtube: 'https://www.youtube.com/watch?v=ZfDeB81hyZ8'
   },
   {
     title: 'Beginner Campaign promo', client: 'Universal Tower Defense X',
-    file: 'promo.bin', cover: 'promo-cover.webp?v=3', preview: 'promo-preview.bin',
+    file: 'promo.bin', cover: 'promo-cover.webp?v=3', preview: 'promo-preview.bin', light: '#d0200f',
     length: '0:22', views: 46886, date: 'Dec 2026',
     youtube: 'https://www.youtube.com/watch?v=bquFCWzx0xk'
   }
@@ -413,6 +472,8 @@ const reel = [
     go ? play(clip) : clip.pause();
   });
   seen.observe(clip);
+  // Clicking the reel with a mouse opens the video it is showing. Not on touch screens, where a scroll could set it off.
+  clip.addEventListener('click', () => { if (!press.touch) pick(shown); });
 
   /* On a touch screen, a finger that was scrolling must never open a video: not if the page was moving
      when it landed, not if it slid, and not right after the player closed. */
@@ -514,12 +575,37 @@ const reel = [
   };
   count();
 
+  /* Light: a tiny, very soft copy of a clip, blended in slowly so it never flickers.
+     The top of the page follows the reel, and each card follows its own preview. */
+  const lamps = [];
+  const lamp = (canvas, video, still) => {
+    const glow = canvas.getContext('2d'), dab = Object.assign(document.createElement('canvas'), { width: 8, height: 5 }), soft = dab.getContext('2d', { willReadFrequently: true });
+    const paint = (from, mix) => {
+      soft.drawImage(from, 0, 0, 8, 5);
+      const d = soft.getImageData(0, 0, 8, 5).data; // bright shots are dimmed, so the words on top stay readable
+      let sum = 0;
+      for (let i = 0; i < d.length; i += 4) sum += d[i] * .3 + d[i + 1] * .59 + d[i + 2] * .11;
+      const dim = 1 - Math.min(1, 60 / (sum / 40 || 1));
+      soft.fillStyle = `rgb(0 0 0 / ${dim})`; soft.fillRect(0, 0, 8, 5);
+      glow.globalAlpha = mix; glow.imageSmoothingQuality = 'high';
+      glow.drawImage(dab, .5, .5, 7, 4, 0, 0, canvas.width, canvas.height);
+    };
+    const first = new Image();
+    first.onload = () => paint(first, 1);
+    first.src = still;
+    lamps.push([video, paint]);
+  };
+  lamp($('.ambient'), clip, clip.poster);
+  setInterval(() => { if (!document.hidden) for (const [v, paint] of lamps) if (!v.paused && v.readyState > 1) paint(v, .1); }, 90);
+
   const card = w => {
     const el = document.createElement('article');
     el.className = 'card';
-    el.innerHTML = `<button class="shot" type="button" aria-label="Play ${w.title}"><video muted loop playsinline tabindex="-1" aria-hidden="true"></video><img src="media/${w.cover}" alt=""><i></i></button>
+    el.innerHTML = `<canvas class="lamp" width="40" height="24" aria-hidden="true"></canvas><button class="shot" type="button" aria-label="Play ${w.title}"><video muted loop playsinline tabindex="-1" aria-hidden="true"></video><img src="media/${w.cover}" alt="" decoding="async"></button>
       <h3><button type="button" aria-label="Play ${w.title}">${w.title}</button></h3>${w.client ? `<p class="from">${w.client}</p>` : ''}
       <p class="facts">${[w.length, w.views && views(w), w.date].filter(Boolean).map(t => `<span>${t}</span>`).join('')}</p>`;
+    if (w.light) el.style.setProperty('--light', w.light);
+    el.style.setProperty('--still', `url(media/${w.cover})`);
     const v = $('video', el), shot = $('.shot', el);
     if (w.youtube && w.views) refresh(w, el);
     v.muted = true;
@@ -527,7 +613,7 @@ const reel = [
     v.addEventListener('pause', () => shot.classList.remove('on'));
     for (const b of [shot, $('h3 button', el)]) b.addEventListener('click', e => stray(e) || pick(w)); // the picture, or the words of the title themselves
     if (w.preview && !touch) {
-      sleepy(v, w.preview);
+      sleepy(v, w.preview); lamp($('.lamp', el), v, 'media/' + w.cover);
       shot.addEventListener('pointerenter', e => { if (e.pointerType === 'mouse') play(v); });
       shot.addEventListener('pointerleave', () => { if (!wants(v)) v.pause(); });
       silent.set(v, false); seen.observe(v);
@@ -537,11 +623,12 @@ const reel = [
   $('#works').append(...works.map(card));
   $('#own').append(...personal.map(card));
   $('#personal').hidden = !personal.length;
+  if (personal[0]) $('#personal').style.setProperty('--still', `url(media/${personal[0].cover})`);
 
   $('#ways').innerHTML = contacts.map((c, i) => {
     const web = c.href?.startsWith('http');
     return `<div><dt id="way-${i}">${c.name}</dt><dd>${c.href && !web ? `<a href="${c.href}">${c.value}</a>` : c.value}</dd>${web
-      ? `<a href="${c.href}" target="_blank" rel="noopener" aria-label="Open ${c.name}">Open</a>`
+      ? `<a class="open" href="${c.href}" target="_blank" rel="noopener" aria-label="Open ${c.name}">Open</a>`
       : `<button type="button" data-copy="${c.value}" aria-describedby="way-${i}" aria-live="polite">Copy</button>`}</div>`;
   }).join('');
   for (const b of document.querySelectorAll('[data-copy]')) b.addEventListener('click', async () => {
@@ -570,7 +657,7 @@ const reel = [
     el.classList.add('shown'); el.classList.remove('wait');
     setTimeout(() => el.classList.remove('shown'), 1400);
   }), { rootMargin: '0px 0px -40px' });
-  for (const el of document.querySelectorAll('section:not(.hero) :is(h2,.card,.about dl div,.list div,.ways div)')) {
+  for (const el of document.querySelectorAll('section:not(.hero) :is(h2,.card,.two>div,.ways div)')) {
     if (el.getBoundingClientRect().top < innerHeight) continue;
     el.classList.add('wait'); reveal.observe(el);
   }
