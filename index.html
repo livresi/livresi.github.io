@@ -49,7 +49,8 @@ section h2{margin-bottom:clamp(20px,2.2vw,30px)}
 .bar nav a{padding:0 16px;border-radius:99px;color:#d2d2d0;transition:background .25s,color .25s}
 .bar nav a:hover{color:var(--ink)}
 .bar nav a[aria-current]{background:var(--panel);color:var(--ink)}
-.name{font-size:19px;font-weight:600}
+.bar a.name{flex-direction:column;align-items:flex-start;justify-content:center;font-size:19px;font-weight:600;line-height:1.15}
+.name small{color:var(--soft);font-size:14px;font-weight:400}
 
 /* Light. Every section is lit by its own video. The glows are tiny pictures stretched large, with
    their soft edges already in them: blur, filter and mask on areas this big make the page lag. */
@@ -59,8 +60,7 @@ section h2{margin-bottom:clamp(20px,2.2vw,30px)}
 .ambient{height:calc(100% + 160px)}
 .ambient,.lamp{pointer-events:none;will-change:transform}
 .hero .in{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:24px clamp(28px,5vw,72px);align-items:center}
-h1{font-size:clamp(34px,3.6vw,46px);line-height:1.1;letter-spacing:-.025em}
-.hero p{margin:10px 0 22px;max-width:32ch;color:var(--soft);font-size:18px;line-height:1.45;text-wrap:balance}
+h1{max-width:20ch;margin-bottom:24px;font-size:clamp(26px,2.5vw,32px);line-height:1.25;letter-spacing:-.02em;text-wrap:balance}
 .go{display:flex;flex-wrap:wrap;gap:10px}
 .btn{display:inline-flex;align-items:center;min-height:46px;padding:0 22px;border-radius:99px;background:var(--panel);font-weight:600;font-size:16px;color:inherit;text-decoration:none;transition:filter .25s,transform .25s var(--ease)}
 .btn.main{background:var(--accent);color:var(--on)}
@@ -163,17 +163,15 @@ dialog .shut{background:var(--accent);color:var(--on);font-weight:600}
 @media(min-width:1800px){
   body{font-size:18px}
   .in{width:min(1440px,84vw)}
-  h1{font-size:54px}
-  .hero p{font-size:20px}
+  h1{font-size:36px}
 }
 @media(min-width:2300px){
   body{font-size:20px}
   .in{width:1680px}
-  h1{font-size:62px}
+  h1{font-size:42px}
   h2{font-size:40px}
   h3{font-size:23px}
   dd{font-size:23px}
-  .hero p{font-size:22px}
   :is(.bar nav,.btn,.from,.facts,figcaption,dt,.line .kind,.hold,.ways button,.ways a.open){font-size:18px}
   .list h3{font-size:29px}
   footer{font-size:17px}
@@ -208,7 +206,6 @@ dialog .shut{background:var(--accent);color:var(--on);font-weight:600}
 @keyframes letter-in{from{opacity:0;transform:translateY(var(--lift))}}
 @keyframes letter-out{to{opacity:0;transform:translateY(calc(var(--lift)*-1))}}
 .hero :is(h1,p,.go,.clip,.now,figcaption){animation:enter .9s var(--ease) backwards}
-.hero p{animation-delay:.08s}
 .hero .go{animation-delay:.16s}
 .hero :is(.clip,.now,figcaption){animation-delay:.12s}
 .wait{opacity:0;transform:translateY(var(--rise))}
@@ -223,12 +220,11 @@ dialog .shut{background:var(--accent);color:var(--on);font-weight:600}
 <body>
 <a class="skip" href="#work">Skip to my work</a>
 
-<header class="bar"><div class="in"><a class="name" href="#top">livresi</a><nav aria-label="Sections"><a href="#work">Work</a><a href="#about">About</a><a href="#contact">Contact</a></nav></div></header>
+<header class="bar"><div class="in"><a class="name" href="#top">livresi<small>Video Editor</small></a><nav aria-label="Sections"><a href="#work">Work</a><a href="#about">About</a><a href="#contact">Contact</a></nav></div></header>
 
 <main id="top">
 <section class="hero"><canvas class="ambient" width="48" height="30" aria-hidden="true"></canvas><div class="in">
-  <div><h1>Video&nbsp;Editor</h1>
-  <p>Trailers, promos, music videos, social content and more.</p>
+  <div><h1>Trailers, promos, music videos, social content and more.</h1>
   <div class="go"><a class="btn main" href="#work">See my work</a><a class="btn" href="#contact">Contact me</a></div></div>
   <figure class="stage"><div class="clip"><video id="clip" poster="media/hero.webp" muted loop playsinline aria-label="Silent clips from all my work"></video></div><div class="now"><div class="which" role="img"></div><button class="hold" type="button">Pause</button></div><figcaption>Short clips from all my work.</figcaption></figure>
 </div></section>
