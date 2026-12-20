@@ -4,13 +4,13 @@
 <meta charset="utf-8">
 <title>livresi portfolio</title>
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="description" content="livresi is a video editor. Trailers, promos, music videos, social content and visuals.">
-<meta name="theme-color" content="#0a0a0a">
+<meta name="description" content="livresi is a video editor and sound designer. Trailers, promos, music videos, social content and visuals.">
+<meta name="theme-color" content="#000000">
 <meta property="og:type" content="website">
-<meta property="og:title" content="livresi, Video Editor">
+<meta property="og:title" content="livresi, Video Editor / Sound Designer">
 <meta property="og:description" content="Trailers, promos, music videos, social content and visuals.">
 <meta property="og:url" content="https://livresi.github.io/">
-<meta property="og:image" content="https://livresi.github.io/media/share.jpg?v=3">
+<meta property="og:image" content="https://livresi.github.io/media/share.jpg?v=4">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <link rel="canonical" href="https://livresi.github.io/">
@@ -22,19 +22,21 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600&display=swap">
 <style>
 /* Colours: change them here. */
-:root{color-scheme:dark;--bg:#0a0a0a;--panel:#ffffff1c;--ink:#f5f5f4;--soft:#b4b4b2;--line:#ffffff24;--accent:#fff;--on:#0a0a0a;--r:14px;}
+:root{color-scheme:dark;--bg:#000;--band:#121212;--panel:#ffffff1f;--ink:#fff;--soft:#b0b0b0;--accent:#fff;--on:#000;--r:14px;}
 *{box-sizing:border-box;min-width:0}
-html{scroll-behavior:smooth;scroll-padding-top:84px;-webkit-text-size-adjust:100%}
+html{scroll-padding-top:84px;-webkit-text-size-adjust:100%}
 body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 "Figtree","Helvetica Neue",Arial,sans-serif;overflow-x:clip}
 h1,h2,h3,p,dl,dd,ul,figure{margin:0}
 h1,h2,h3{font-weight:600;line-height:1.2;letter-spacing:-.015em}
+h1{font-size:inherit;letter-spacing:0}
 h2{font-size:clamp(26px,2.4vw,34px)}
 h3{font-size:20px}
 p{text-wrap:pretty}
 img,video{display:block;width:100%;-webkit-touch-callout:none;-webkit-user-drag:none}
 button{font:inherit;color:inherit;cursor:pointer}
 ::selection{background:var(--accent);color:var(--on)}
-:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+[tabindex="-1"]{outline:none}
+:focus-visible:not([tabindex="-1"]){outline:2px solid var(--accent);outline-offset:3px}
 .in{width:min(1160px,100% - max(8vw,40px));margin-inline:auto}
 section{padding-block:clamp(36px,4.5vw,64px)}
 section h2{margin-bottom:clamp(20px,2.2vw,30px)}
@@ -42,35 +44,29 @@ section h2{margin-bottom:clamp(20px,2.2vw,30px)}
 .skip:focus{top:8px}
 
 .bar{position:sticky;top:0;z-index:2;border-bottom:1px solid #0000;transition:border-color .25s,background .25s}
-.bar.down{border-color:#ffffff14;background:#0a0a0af8}
+.bar.down{border-color:#ffffff1f;background:var(--bg)}
 .bar .in{display:flex;justify-content:space-between;align-items:center;height:68px}
 .bar a{display:inline-flex;align-items:center;min-height:44px;text-decoration:none;color:inherit}
 .bar nav{display:flex;gap:4px;margin-right:-16px;font-size:16px}
-.bar nav a{padding:0 16px;border-radius:99px;color:#d2d2d0;transition:background .25s,color .25s}
+.bar nav a{padding:0 16px;border-radius:99px;color:#d0d0d0;transition:background .25s,color .25s}
 .bar nav a:hover{color:var(--ink)}
 .bar nav a[aria-current]{background:var(--panel);color:var(--ink)}
 .bar a.name{flex-direction:column;align-items:flex-start;justify-content:center;font-size:19px;font-weight:600;line-height:1.15}
+.name small span{white-space:nowrap}
 .name small{color:var(--soft);font-size:14px;font-weight:400}
 
-/* Light. Every section is lit by its own video. The glows are tiny pictures stretched large, with
-   their soft edges already in them: blur, filter and mask on areas this big make the page lag. */
-.hero,#personal,.contact{position:relative;isolation:isolate}
-.ambient,.contact::before,.contact::after{content:"";position:absolute;z-index:-1;inset:0;width:100%;height:100%}
-.hero{margin-top:-69px;padding-block:calc(69px + clamp(20px,3vw,44px)) clamp(36px,5vw,72px)}
-.ambient{height:calc(100% + 160px)}
-.ambient,.lamp{pointer-events:none;will-change:transform}
+.hero{padding-block:clamp(20px,3vw,44px) clamp(36px,5vw,72px)}
 .hero .in{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:24px clamp(28px,5vw,72px);align-items:center}
-h1{max-width:24ch;margin-bottom:22px;font-size:clamp(20px,1.8vw,24px);line-height:1.35;letter-spacing:-.02em;text-wrap:balance}
 .go{display:flex;flex-wrap:wrap;gap:10px}
 .btn{display:inline-flex;align-items:center;min-height:46px;padding:0 22px;border-radius:99px;background:var(--panel);font-weight:600;font-size:16px;color:inherit;text-decoration:none;transition:filter .25s,transform .25s var(--ease)}
 .btn.main{background:var(--accent);color:var(--on)}
 .btn:hover{filter:brightness(1.1)}
 .btn:active{transform:scale(var(--shrink))}
-.stage{position:relative;isolation:isolate;width:100%}
-.clip{position:relative;aspect-ratio:16/9;overflow:hidden;border-radius:var(--r);background:#080808;box-shadow:0 24px 70px #000a}
+.stage{position:relative;isolation:isolate;width:100%;display:flex;flex-direction:column}
+.clip{position:relative;aspect-ratio:16/9;overflow:hidden;border-radius:var(--r);background:#101010}
 .clip video{height:100%;object-fit:cover}
 @media(hover:hover){.clip{cursor:pointer}}
-.now{display:flex;justify-content:space-between;align-items:center;gap:20px;margin-top:10px}
+.now{order:1;display:flex;justify-content:space-between;align-items:center;gap:20px;margin-top:8px}
 .which{min-height:44px;display:grid;align-items:center;font-weight:600}
 .line{grid-area:1/1;justify-self:start;display:flex;align-items:baseline;gap:0 12px;white-space:pre}
 .line>span{overflow:clip}
@@ -80,14 +76,12 @@ h1{max-width:24ch;margin-bottom:22px;font-size:clamp(20px,1.8vw,24px);line-heigh
 .hold,.ways button,.ways a.open,dialog button,dialog a{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:0 20px;border:0;border-radius:99px;background:var(--panel);color:var(--ink);font-size:16px;font-weight:500;text-decoration:none;transition:filter .25s}
 .hold{min-width:88px}
 :is(.hold,.ways button,.ways a.open,dialog button,dialog a):hover{filter:brightness(1.12)}
-figcaption{color:var(--soft);font-size:16px}
+figcaption{margin-top:10px;color:var(--soft);font-size:16px}
 
 #work{position:relative;z-index:1;overflow-x:clip}
 .grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:40px clamp(20px,2.4vw,32px)}
-.grid{isolation:isolate}
 .card{position:relative}
-.lamp{position:absolute;z-index:-1;inset:-18% -16% -4%;width:132%;height:122%}
-.shot{display:block;width:100%;padding:0;border:0;position:relative;aspect-ratio:16/9;overflow:hidden;border-radius:var(--r);background:#080808;box-shadow:0 0 0 1px #ffffff26}
+.shot{display:block;width:100%;padding:0;border:0;position:relative;aspect-ratio:16/9;overflow:hidden;border-radius:var(--r);background:#101010;box-shadow:0 0 0 1px #ffffff2b} /* a thin edge, or the black covers vanish into the page */
 .shot video,.shot img{position:absolute;inset:0;height:100%;object-fit:cover;transition:opacity .45s,transform .8s var(--ease)}
 .shot.on img{opacity:0}
 .shot:hover :is(video,img){transform:scale(var(--zoom))}
@@ -100,16 +94,8 @@ figcaption{color:var(--soft);font-size:16px}
 /* A single personal piece gets the full width, with its name beside it. */
 #own:has(>:only-child){display:block}
 #own>:only-child{display:grid;grid-template-columns:minmax(0,1.7fr) minmax(0,1fr);grid-template-rows:1fr auto auto 1fr;gap:0 clamp(24px,4vw,56px)}
-#personal{padding-block:clamp(64px,7vw,110px)}
-#personal{overflow:clip}
-#personal h2{position:relative;z-index:1}
-#personal :is(h2,h3,.from,.facts){text-shadow:0 1px 14px #000c}
-#personal :is(.from,.facts){color:#ededeb}
+#personal{padding-block:clamp(64px,7vw,110px);background:var(--band)}
 #own>:only-child .shot{grid-row:1/-1}
-/* ...and the light fills the whole section, not just the card. */
-#own>:only-child{position:static}
-#own>:only-child.wait{transform:none}
-#own>:only-child .lamp{inset:0;width:100%;height:100%}
 #own>:only-child h3{grid-area:2/2;margin:0;font-size:clamp(24px,2.4vw,32px)}
 #own>:only-child .facts{grid-area:3/2;margin-top:6px}
 
@@ -123,25 +109,27 @@ dd{font-size:20px;font-weight:600;line-height:1.35}
 .does{display:flex;flex-direction:column}
 .does .list{flex:1}
 
-.contact{margin-top:clamp(20px,3vw,40px);padding-block:clamp(90px,11vw,170px) clamp(56px,6vw,90px)}
+.contact{position:relative;isolation:isolate;margin-top:clamp(20px,3vw,40px);padding-block:clamp(90px,11vw,170px) clamp(56px,6vw,90px)}
+/* The shade over the picture is one even colour, so the words stay readable. */
+.contact::before,.contact::after{content:"";position:absolute;z-index:-1;inset:0}
 .contact::before{background:url(media/contact.webp) center 30%/cover}
-.contact::after{background:linear-gradient(#0a0a0a 1%,#0a0a0a00 30%,#0a0a0a00 60%,#0a0a0a 99%),linear-gradient(#0a0a0a00,#0a0a0a26 26%,#0a0a0aad 46%,#0a0a0ab8)}
-.contact .in{text-shadow:0 1px 12px #000a;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:12px 40px}
+.contact::after{background:#000000b8}
+.contact .in{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:12px 40px}
 .contact h2{margin:0;font-size:clamp(32px,3.4vw,48px)}
-.ways div{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:0 20px;align-items:center;padding-block:16px;border-bottom:1px solid #ffffff4d}
+.ways div{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:0 20px;align-items:center;padding-block:16px;border-bottom:1px solid #ffffff38}
 .ways div:first-child{padding-top:4px}
 .ways div:last-child{border:0;padding-bottom:0}
-.ways dt{color:#e2e2e0}
+.ways dt{color:#d6d6d6}
 .ways dd{grid-area:2/1;overflow-wrap:anywhere}
-.ways div :is(button,a.open){text-shadow:none;grid-area:1/2/3/3;min-width:92px;background:var(--accent);color:var(--on)}
+.ways div :is(button,a.open){grid-area:1/2/3/3;min-width:92px;background:var(--accent);color:var(--on)}
 .ways dd a{color:inherit;text-decoration:none}
 .ways dd a:hover{text-decoration:underline 2px;text-underline-offset:5px}
-footer{padding-block:4px 36px;color:var(--soft);font-size:15px}
+footer{padding-block:20px 36px;color:var(--soft);font-size:15px}
 footer .in{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:4px 32px}
 footer a{display:inline-flex;align-items:center;min-height:44px;color:inherit;text-underline-offset:4px}
 footer a:hover{color:var(--ink)}
 
-dialog{width:min(1200px,100vw - 32px,(100dvh - 120px)*16/9);max-width:none;max-height:none;margin:auto;padding:0;border:0;overflow:hidden;border-radius:var(--r);background:#161616;color:var(--ink)}
+dialog{width:min(1200px,100vw - 32px,(100dvh - 120px)*16/9);max-width:none;max-height:none;margin:auto;padding:0;border:0;overflow:hidden;border-radius:var(--r);background:var(--band);color:var(--ink)}
 dialog::backdrop{background:#000d}
 dialog:not([open]){pointer-events:none}
 dialog,dialog::backdrop{opacity:0;transition:opacity .3s,transform .4s var(--ease),display .3s allow-discrete,overlay .3s allow-discrete}
@@ -163,12 +151,10 @@ dialog .shut{background:var(--accent);color:var(--on);font-weight:600}
 @media(min-width:1800px){
   body{font-size:18px}
   .in{width:min(1440px,84vw)}
-  h1{font-size:27px}
 }
 @media(min-width:2300px){
   body{font-size:20px}
   .in{width:1680px}
-  h1{font-size:31px}
   h2{font-size:40px}
   h3{font-size:23px}
   dd{font-size:23px}
@@ -179,13 +165,25 @@ dialog .shut{background:var(--accent);color:var(--on);font-weight:600}
 @media(max-width:820px){
   .two,.contact .in{grid-template-columns:minmax(0,1fr)}
 }
-@media(max-width:700px){
+@media(max-width:959px){
   .hero .in{grid-template-columns:minmax(0,1fr)}
+}
+/* Wide screens: the caption, Pause and the name of the clip sit left of the reel. */
+@media(min-width:960px){
+  .hero .in{grid-template:1fr auto auto auto 1fr/auto minmax(0,1fr) minmax(0,53.5%);gap:0 14px}
+  .stage,.now{display:contents}
+  .clip{grid-area:1/3/-1/4}
+  figcaption{grid-area:2/1;align-self:center;margin:0}
+  .which{grid-area:3/1/4/3;margin:14px 0 24px;font-size:clamp(24px,2.2vw,34px);line-height:1.3}
+  .hero .line{flex-direction:column}
+  .hero .in>div{grid-area:4/1/5/3}
+  .hold{grid-area:2/2;justify-self:start}
 }
 @media(max-width:600px){
   .grid{grid-template-columns:minmax(0,1fr)}
-  .bar nav{margin-right:-12px;gap:0}
-  .bar nav a{padding:0 12px}
+  .bar nav{margin-right:-9px;gap:0}
+  .bar nav a{padding:0 9px}
+  .name small{font-size:13px}
   .line{flex-direction:column}
   #own>:only-child{display:block}
   #own>:only-child h3{margin-top:18px}
@@ -198,14 +196,13 @@ dialog .shut{background:var(--accent);color:var(--on);font-weight:600}
   dialog :is(button,a){padding:0 16px}
   dialog .shut{margin-left:auto}
 }
-.hero :is(p,.kind,figcaption){color:#d4d4d2}
 /* Motion. Things fade in and rise a little, once. With animations turned off
    in the visitor's settings they only fade, and nothing moves. */
 :root{--ease:cubic-bezier(.2,.7,.2,1);--rise:18px;--zoom:1.035;--shrink:.975;--lift:100%}
 @keyframes enter{from{opacity:0;transform:translateY(var(--rise))}}
 @keyframes letter-in{from{opacity:0;transform:translateY(var(--lift))}}
 @keyframes letter-out{to{opacity:0;transform:translateY(calc(var(--lift)*-1))}}
-.hero :is(h1,p,.go,.clip,.now,figcaption){animation:enter .9s var(--ease) backwards}
+.hero :is(.go,.clip,.now,figcaption){animation:enter .9s var(--ease) backwards}
 .hero .go{animation-delay:.16s}
 .hero :is(.clip,.now,figcaption){animation-delay:.12s}
 .wait{opacity:0;transform:translateY(var(--rise))}
@@ -213,19 +210,17 @@ dialog .shut{background:var(--accent);color:var(--on);font-weight:600}
 @media print{.wait{opacity:1;transform:none}}
 @media(prefers-reduced-motion:reduce){
   :root{--rise:0px;--zoom:1;--shrink:1;--lift:0%}
-  html{scroll-behavior:auto}
 }
 </style>
 </head>
 <body>
 <a class="skip" href="#work">Skip to my work</a>
 
-<header class="bar"><div class="in"><a class="name" href="#top">livresi<small>Video Editor</small></a><nav aria-label="Sections"><a href="#work">Work</a><a href="#about">About</a><a href="#contact">Contact</a></nav></div></header>
+<header class="bar"><div class="in"><h1><a class="name" href="#top">livresi<small>Video Editor / <span>Sound Designer</span></small></a></h1><nav aria-label="Sections"><a href="#work">Work</a><a href="#about">About</a><a href="#contact">Contact</a></nav></div></header>
 
 <main id="top">
-<section class="hero"><canvas class="ambient" width="48" height="30" aria-hidden="true"></canvas><div class="in">
-  <div><h1>Trailers, promos, music videos, social content and more.</h1>
-  <div class="go"><a class="btn main" href="#work">See my work</a><a class="btn" href="#contact">Contact me</a></div></div>
+<section class="hero"><div class="in">
+  <div><div class="go"><a class="btn main" href="#work">See my work</a><a class="btn" href="#contact">Contact me</a></div></div>
   <figure class="stage"><div class="clip"><video id="clip" poster="media/hero.webp" muted loop playsinline aria-label="Silent clips from all my work"></video></div><div class="now"><div class="which" role="img"></div><button class="hold" type="button">Pause</button></div><figcaption>Short clips from all my work.</figcaption></figure>
 </div></section>
 
@@ -277,8 +272,6 @@ dialog .shut{background:var(--accent);color:var(--on);font-weight:600}
      file    = the video in media/ (a scrambled copy of a 1080p mp4, under 32 MB)
      cover   = the picture shown before it plays
      preview = a short silent clip for the card (about 5 seconds, small file)
-     light   = the colour glowing behind the card, taken from the video. Personal pieces
-               use their cover's own colours, so there it's only needed if the cover is black
 
    personal: your own pieces, same kind of block. The Personal work section
      stays hidden while this is empty. client, views and youtube can be left out.
@@ -298,13 +291,13 @@ const contacts = [
 const works = [
   {
     title: 'Update 4.5 teaser', client: 'Universal Tower Defense X',
-    file: 'teaser.bin', cover: 'teaser-cover.webp?v=3', preview: 'teaser-preview.bin', light: '#c8871a',
+    file: 'teaser.bin', cover: 'teaser-cover.webp?v=3', preview: 'teaser-preview.bin',
     length: '2:00', views: 129552, date: 'Dec 2026',
     youtube: 'https://www.youtube.com/watch?v=ZfDeB81hyZ8'
   },
   {
     title: 'Beginner Campaign promo', client: 'Universal Tower Defense X',
-    file: 'promo.bin', cover: 'promo-cover.webp?v=3', preview: 'promo-preview.bin', light: '#d0200f',
+    file: 'promo.bin', cover: 'promo-cover.webp?v=3', preview: 'promo-preview.bin',
     length: '0:22', views: 46886, date: 'Dec 2026',
     youtube: 'https://www.youtube.com/watch?v=bquFCWzx0xk'
   }
@@ -567,70 +560,15 @@ const reel = [
   };
   count();
 
-  /* Light: a tiny, very soft copy of a clip, blended in slowly so it never flickers. The top of the page
-     follows the reel, and each card follows its own preview. `shape` says how strong the light is at each
-     spot (x and y from 0 to 1), so the page itself has nothing to blur or fade. */
-  const ramp = (a, b, t) => { t = Math.min(1, Math.max(0, (t - a) / (b - a))); return t * t * (3 - 2 * t); };
-  const shapes = {
-    top: (x, y) => (1 - ramp(.4, 1, y)) * (.2 + .6 * ramp(0, 1.1, x)), // darker on the left, behind the words
-    wide: (x, y) => .68 * ramp(.02, .34, y) * (1 - ramp(.62, .98, y)),
-    card: (x, y) => 1 - ramp(.35, 1, Math.hypot(x - .5, y - .5) * 2)
-  };
-  const lamps = [], dab = Object.assign(document.createElement('canvas'), { width: 8, height: 5 }).getContext('2d', { willReadFrequently: true });
-  const look = from => { // 8 by 5 spots of colour. Bright shots are dimmed, so the words on top stay readable
-    dab.drawImage(from, 0, 0, 8, 5);
-    const d = dab.getImageData(0, 0, 8, 5).data, c = new Float32Array(120);
-    let sum = 0;
-    for (let i = 0, o = 0; i < 160; i += 4) { c[o++] = d[i]; c[o++] = d[i + 1]; c[o++] = d[i + 2]; sum += d[i] * .3 + d[i + 1] * .59 + d[i + 2] * .11; }
-    const dim = Math.min(1, 60 / (sum / 40 || 1));
-    return c.map((v, i) => { const g = i - i % 3, l = (c[g] * .3 + c[g + 1] * .59 + c[g + 2] * .11); return Math.max(0, l + (v - l) * 1.6) * dim; });
-  };
-  const lamp = (canvas, video, still, light, shape) => {
-    const { width: W, height: H } = canvas, g = canvas.getContext('2d'), out = g.createImageData(W, H), spots = [];
-    for (let y = 0; y < H; y++) for (let x = 0; x < W; x++) {
-      const u = x / (W - 1), v = y / (H - 1), fx = u * 7, fy = v * 4, ax = Math.min(6, fx | 0), ay = Math.min(3, fy | 0), tx = ramp(0, 1, fx - ax), ty = ramp(0, 1, fy - ay), o = (ay * 8 + ax) * 3;
-      spots.push([o, (1 - tx) * (1 - ty), tx * (1 - ty), (1 - tx) * ty, tx * ty]);
-      out.data[(y * W + x) * 4 + 3] = 255 * shapes[shape](u, v);
-    }
-    const draw = c => {
-      for (let p = 0; p < spots.length; p++) {
-        const [o, a, b, d, e] = spots[p];
-        for (let k = 0; k < 3; k++) out.data[p * 4 + k] = 10 + a * c[o + k] + b * c[o + 3 + k] + d * c[o + 24 + k] + e * c[o + 27 + k];
-      }
-      g.putImageData(out, 0, 0);
-    };
-    const me = { video, draw, now: null, rest: null, goal: null, at: 0 };
-    const start = from => { me.rest = look(from); if (!me.now) { me.now = me.rest.slice(); draw(me.now); } };
-    if (light) { dab.canvas.width = 8; dab.fillStyle = light; dab.fillRect(0, 0, 8, 5); start(dab.canvas); }
-    else { const first = new Image(); first.onload = () => start(first); first.src = still; }
-    lamps.push(me);
-  };
-  lamp($('.ambient'), clip, clip.poster, '', 'top');
-  setInterval(() => {
-    if (document.hidden) return;
-    const t = performance.now();
-    for (const l of lamps) {
-      if (!l.now) continue;
-      const on = l.video && !l.video.paused && l.video.readyState > 1;
-      if (on && t - l.at > 240) { l.at = t; l.goal = look(l.video); } // reading a frame is the slow part, so not every time
-      if (!on) l.goal = l.video === clip ? null : l.rest; // the reel holds its light when paused, a card goes back to its own
-      if (!l.goal) continue;
-      let far = 0;
-      for (let i = 0; i < 120; i++) { const d = l.goal[i] - l.now[i]; l.now[i] += d * .14; far = Math.max(far, Math.abs(d)); }
-      if (far > 1) l.draw(l.now);
-    }
-  }, 110);
-
-  const card = (w, i, list) => {
+  const card = w => {
     const el = document.createElement('article');
     el.className = 'card';
-    el.innerHTML = `<canvas class="lamp" width="48" height="30" aria-hidden="true"></canvas><button class="shot" type="button" aria-label="Play ${w.title}"><video muted loop playsinline tabindex="-1" aria-hidden="true"></video><img src="media/${w.cover}" alt="" decoding="async"></button>
+    el.innerHTML = `<button class="shot" type="button" aria-label="Play ${w.title}"><video muted loop playsinline tabindex="-1" aria-hidden="true"></video><img src="media/${w.cover}" alt="" decoding="async"></button>
       <h3><button type="button" aria-label="Play ${w.title}">${w.title}</button></h3>${w.client ? `<p class="from">${w.client}</p>` : ''}
       <p class="facts">${[w.length, w.views && views(w), w.date].filter(Boolean).map(t => `<span>${t}</span>`).join('')}</p>`;
     const v = $('video', el), shot = $('.shot', el);
     if (w.youtube && w.views) refresh(w, el);
     v.muted = true;
-    lamp($('.lamp', el), v, 'media/' + w.cover, w.light, list === personal && list.length === 1 ? 'wide' : 'card');
     v.addEventListener('playing', () => shot.classList.add('on')); // the cover fades out, and back in when it stops
     v.addEventListener('pause', () => shot.classList.remove('on'));
     for (const b of [shot, $('h3 button', el)]) b.addEventListener('click', e => stray(e) || pick(w)); // the picture, or the words of the title themselves
@@ -657,6 +595,28 @@ const reel = [
     b.textContent = 'Copied';
     clearTimeout(b.timer);
     b.timer = setTimeout(() => b.textContent = 'Copy', 1600);
+  });
+
+  /* Links to a part of this page glide there. Scrolling, tapping or pressing a key stops the glide. */
+  let gliding = 0;
+  const glide = y => {
+    const from = scrollY, way = y - from, time = Math.min(1400, 650 + Math.abs(way) * .35), start = performance.now(), me = ++gliding;
+    const step = now => {
+      if (me !== gliding) return;
+      const t = Math.min(1, Math.max(0, (now - start) / time));
+      scrollTo(0, from + way * (1 - Math.cos(Math.PI * t)) / 2);
+      if (t < 1) requestAnimationFrame(step);
+    };
+    requestAnimationFrame(step);
+  };
+  for (const e of ['wheel', 'touchstart', 'pointerdown', 'keydown']) addEventListener(e, () => gliding++, { passive: true });
+  for (const a of document.querySelectorAll('a[href^="#"]:not(.skip)')) a.addEventListener('click', e => {
+    if (e.ctrlKey || e.metaKey || e.shiftKey) return; // open in a new tab as usual
+    e.preventDefault();
+    const to = $(a.hash), gap = parseFloat(getComputedStyle(document.documentElement).scrollPaddingTop);
+    if (location.hash !== a.hash) history.pushState(null, '', a.hash);
+    to.tabIndex = -1; to.focus({ preventScroll: true }); // so the Tab key carries on from there
+    glide(Math.max(0, Math.min(to.getBoundingClientRect().top + scrollY - gap, document.documentElement.scrollHeight - innerHeight)));
   });
 
   /* Menu: a line under the header once you scroll, and under the section you're in. */
