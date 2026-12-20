@@ -261,7 +261,7 @@ dialog .shut{background:var(--accent);color:var(--on);font-weight:600}
 
 <footer><div class="in"><span>© 2026 livresi</span><span>Video editing by livresi. All other rights belong to their respective owners.</span><a href="#top">Back to top</a></div></footer>
 
-<svg width="0" height="0" style="position:absolute" aria-hidden="true"><filter id="rush" x="0" y="-1" width="1" height="3" color-interpolation-filters="sRGB"><feGaussianBlur/></filter><filter id="rush-big" x="0" y="-.1" width="1" height="1.2" color-interpolation-filters="sRGB"><feGaussianBlur/></filter></svg>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><filter id="rush" x="0" y="-1" width="1" height="3" color-interpolation-filters="sRGB"><feGaussianBlur stdDeviation="0 9"/></filter><filter id="rush-big" x="0" y="-.1" width="1" height="1.2" color-interpolation-filters="sRGB"><feGaussianBlur stdDeviation="0 9"/></filter></svg>
 
 <dialog id="player" aria-label="Video player"><video controls controlslist="nodownload" playsinline></video><div><h3></h3><span><button class="next" type="button">Next video</button><a target="_blank" rel="noopener">YouTube</a><button class="shut" type="button">Close</button></span></div></dialog>
 
@@ -440,15 +440,15 @@ const reel = [
      until the top reel is out of view. Pausing the reel keeps all of them paused. */
   const clip = $('#clip'), hold = $('.hold');
   const silent = new Map([[clip, true]]);
-  let held = saving || forced;
-  const wants = v => silent.get(v) && (v === clip || !calm && !silent.get(clip)) && !held && !box.open;
+  let held = saving || forced, sliding = false; // sliding: on the way to another part of the page
+  const wants = v => silent.get(v) && (v === clip || !calm && !silent.get(clip)) && !held && !sliding && !box.open;
   const settleAll = () => silent.forEach((on, v) => wants(v) ? play(v) : v.pause());
   const seen = new IntersectionObserver(list => {
     list.forEach(e => { silent.set(e.target, e.isIntersecting); if (!e.isIntersecting) e.target.pause(); });
-    if (!held) settleAll();
+    if (!held && !sliding) settleAll();
   }, { threshold: .4 });
 
-  const tell = () => hold.textContent = clip.paused ? 'Play' : 'Pause';
+  const tell = () => { if (!sliding) hold.textContent = clip.paused ? 'Play' : 'Pause'; };
   clip.muted = true; sleepy(clip, 'hero.bin'); tell();
   for (const e of ['play', 'pause', 'emptied']) clip.addEventListener(e, tell);
   hold.addEventListener('click', () => {
@@ -599,37 +599,40 @@ const reel = [
     b.timer = setTimeout(() => b.textContent = 'Copy', 1600);
   });
 
-  /* Links to a part of this page rush there: a quick start, a soft landing, and things blur up and down with
-     the speed. Only what is on screen is blurred, one piece at a time and in a few steps: blurring the whole
-     page, or changing the blur every frame, makes it lag. Touch screens get no blur.
+  /* Links to a part of this page rush there: a quick start, a soft landing, and things blur up and down on the way.
+     Every change of the blur makes the browser redraw it all, which shows as a stutter, so it goes on once before
+     the page moves and off once when it is nearly there. The reel waits meanwhile. Touch screens get no blur.
      Scrolling, tapping or pressing a key stops it. */
-  let gliding = 0, blurred = 0;
-  const pieces = [...document.querySelectorAll('.clip,figcaption,.hold,.which,.go,h2,.card,.two dl,.list,.contact')], rush = document.querySelectorAll('filter feGaussianBlur');
-  const blur = n => {
-    if (n === blurred) return;
-    blurred = n;
-    if (n) rush.forEach(f => f.setAttribute('stdDeviation', '0 ' + n));
+  let gliding = 0;
+  const pieces = [...document.querySelectorAll('.clip,figcaption,.hold,.which,.go,h2,.card,.two dl,.list,.contact')];
+  const blur = (from, to) => { // only what passes by on the way from one place to the other
     for (const el of pieces) {
-      const { top, bottom, height } = el.getBoundingClientRect();
-      el.style.filter = n && bottom > -600 && top < innerHeight + 600 ? `url(#rush${height > 200 ? '-big' : ''})` : '';
+      const { top, bottom, height } = el.getBoundingClientRect(), y = scrollY;
+      el.style.filter = from !== to && bottom + y > Math.min(from, to) - 100 && top + y < Math.max(from, to) + innerHeight + 100 ? `url(#rush${height > 200 ? '-big' : ''})` : '';
     }
   };
-  const glide = y => {
-    const from = scrollY, way = y - from, time = Math.min(850, 450 + Math.abs(way) * .18), me = ++gliding;
-    let start, last, was = from;
+  const settle = () => {
+    if (!sliding) return;
+    sliding = false; blur(0, 0); settleAll();
+  };
+  const glide = to => {
+    const from = scrollY, way = to - from, time = Math.min(850, 450 + Math.abs(way) * .18), me = ++gliding;
+    if (Math.abs(way) < 2) return;
+    sliding = true; settleAll();
+    let sharp = touch || Math.abs(way) < 200, gone = 0, last;
+    if (!sharp) blur(from, to);
     const step = now => {
       if (me !== gliding) return;
-      start ??= now;
-      const t = Math.min(1, (now - start) / time), at = from + way * (t < .25 ? 16 / 3 * t * t : 1 - 128 / 81 * (1 - t) ** 3); // the two halves meet at the same speed
-      scrollTo(0, at);
-      const speed = last && t < 1 ? Math.abs(at - was) / (now - last) : 0; // in pixels per millisecond
-      if (!touch) blur(speed > 3 ? 14 : speed > 1.4 ? 8 : speed > .5 ? 3 : 0);
-      was = at; last = now;
-      if (t < 1) requestAnimationFrame(step);
+      gone += last ? Math.min(24, now - last) : 0; // a late frame must not make the page jump ahead
+      last = now;
+      const t = Math.min(1, gone / time);
+      scrollTo(0, from + way * (t < .25 ? 16 / 3 * t * t : 1 - 128 / 81 * (1 - t) ** 3)); // the two halves meet at the same speed
+      if (!sharp && t > .7) { sharp = true; blur(0, 0); }
+      if (t < 1) requestAnimationFrame(step); else settle();
     };
     requestAnimationFrame(step);
   };
-  for (const e of ['wheel', 'touchstart', 'pointerdown', 'keydown']) addEventListener(e, () => { gliding++; blur(0); }, { passive: true });
+  for (const e of ['wheel', 'touchstart', 'pointerdown', 'keydown']) addEventListener(e, () => { gliding++; settle(); }, { passive: true });
   for (const a of document.querySelectorAll('a[href^="#"]:not(.skip)')) a.addEventListener('click', e => {
     if (e.ctrlKey || e.metaKey || e.shiftKey) return; // open in a new tab as usual
     e.preventDefault();
